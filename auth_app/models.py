@@ -10,6 +10,7 @@ class CustomUser(AbstractUser):
         verbose_name = 'User'
         verbose_name_plural = 'Users'
 
+    email = models.EmailField(unique=True)
     type = models.CharField(max_length=20,
                             choices=USER_TYPE_CHOICES,
                             default='customer')
