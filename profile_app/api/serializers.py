@@ -1,0 +1,14 @@
+from django.contrib.auth import get_user_model
+from rest_framework import serializers
+
+User = get_user_model()
+
+
+class ProfileDetailSerializer(serializers.ModelSerializer):
+    user = serializers.IntegerField(source='id', read_only=True)
+
+    class Meta:
+        model = User
+        fields = ['user', 'username', 'first_name', 'last_name',
+                  'file', 'location', 'tel', 'description',
+                  'working_hours', 'type', 'email', 'created_at',]
