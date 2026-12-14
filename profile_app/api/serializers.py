@@ -12,3 +12,5 @@ class ProfileDetailSerializer(serializers.ModelSerializer):
         fields = ['user', 'username', 'first_name', 'last_name',
                   'file', 'location', 'tel', 'description',
                   'working_hours', 'type', 'email', 'created_at',]
+        
+        read_only_fields = ['user', 'username', 'type', 'created_at']
