@@ -1,0 +1,43 @@
+from rest_framework import serializers
+
+from offers_app.models import Offer, OfferDetail
+
+
+class OfferDetailSerializer(serializers.ModelSerializer):
+    price = serializers.DecimalField(max_digits=10,
+                                     decimal_places=2,
+                                     coerce_to_string=False)
+
+    class Meta:
+        model = OfferDetail
+        fields = ['id', 'title', 'revisions',
+                  'delivery_time_in_days', 'price',
+                  'features', 'offer_type']
+
+
+class OfferCreateSerializer(serializers.ModelSerializer):
+    details = OfferDetailSerializer(many=True)
+
+    class Meta:
+        model = Offer
+        fields = ['id', 'title', 'image',
+                  'description', 'details']
+
+    def validate_details(self, data):
+        if len(data) != 3:
+            raise serializers.ValidationError(
+                'An offer must contain exactly 3 details.'
+            )
+        offer_types = {detail['offer_type'] for detail in data}
+        if offer_types != {'basic', 'standard', 'premium'}:
+            raise serializers.ValidationError(
+                'Details must include basic, standard, and premium.'
+            )
+        return data
+
+    def create(self, validated_data):
+        details_data = validated_data.pop('details')
+        offer = Offer.objects.create(**validated_data)
+        for detail_data in details_data:
+            OfferDetail.objects.create(offer=offer, **detail_data)
+        return offer
