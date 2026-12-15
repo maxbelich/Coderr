@@ -1,6 +1,9 @@
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from offers_app.models import Offer, OfferDetail
+
+User = get_user_model()
 
 
 class OfferDetailSerializer(serializers.ModelSerializer):
@@ -41,3 +44,34 @@ class OfferCreateSerializer(serializers.ModelSerializer):
         for detail_data in details_data:
             OfferDetail.objects.create(offer=offer, **detail_data)
         return offer
+
+
+class OfferDetailLinkSerializer(serializers.ModelSerializer):
+    url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OfferDetail
+        fields = ['id', 'url']
+
+    def get_url(self, obj):
+        return f'/offerdetails/{obj.id}/'
+
+
+class OfferUserDetailsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'username']
+
+
+class OfferListSerializer(serializers.ModelSerializer):
+    details = OfferDetailLinkSerializer(many=True, read_only=True)
+    min_price = serializers.DecimalField(max_digits=10, decimal_places=2,
+                                        coerce_to_string=False, read_only=True)
+    min_delivery_time = serializers.IntegerField(read_only=True)
+    user_details = OfferUserDetailsSerializer(source='user', read_only=True)
+
+    class Meta:
+        model = Offer
+        fields = ['id', 'user', 'title', 'image', 'description',
+                  'created_at', 'updated_at', 'details', 'min_price',
+                  'min_delivery_time', 'user_details']
