@@ -8,7 +8,8 @@ from offers_app.models import Offer, OfferDetail
 from .filters import OfferFilter
 from .pagination import OfferPagination
 from .permissions import IsBusinessUser
-from .serializers import OfferCreateSerializer, OfferListSerializer, OfferDetailSerializer
+from .serializers import (OfferCreateSerializer, OfferListSerializer,
+                          OfferDetailSerializer, OfferRetrieveSerializer)
 
 
 class OfferListCreateView(ListCreateAPIView):
@@ -38,3 +39,9 @@ class OfferListCreateView(ListCreateAPIView):
 class OfferDetailRetrieveView(RetrieveAPIView):
     queryset = OfferDetail.objects.all()
     serializer_class = OfferDetailSerializer
+
+
+class OfferDetailView(RetrieveAPIView):
+    queryset = Offer.objects.annotate(min_price=Min('details__price'),
+                                      min_delivery_time=Min('details__delivery_time_in_days'))
+    serializer_class = OfferRetrieveSerializer

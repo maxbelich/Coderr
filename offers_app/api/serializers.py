@@ -63,15 +63,21 @@ class OfferUserDetailsSerializer(serializers.ModelSerializer):
         fields = ['first_name', 'last_name', 'username']
 
 
-class OfferListSerializer(serializers.ModelSerializer):
+class OfferRetrieveSerializer(serializers.ModelSerializer):
     details = OfferDetailLinkSerializer(many=True, read_only=True)
     min_price = serializers.DecimalField(max_digits=10, decimal_places=2,
                                         coerce_to_string=False, read_only=True)
     min_delivery_time = serializers.IntegerField(read_only=True)
-    user_details = OfferUserDetailsSerializer(source='user', read_only=True)
 
     class Meta:
         model = Offer
         fields = ['id', 'user', 'title', 'image', 'description',
                   'created_at', 'updated_at', 'details', 'min_price',
-                  'min_delivery_time', 'user_details']
+                  'min_delivery_time',]
+
+
+class OfferListSerializer(OfferRetrieveSerializer):
+    user_details = OfferUserDetailsSerializer(source='user', read_only=True)
+
+    class Meta(OfferRetrieveSerializer.Meta):
+        fields = OfferRetrieveSerializer.Meta.fields + ['user_details']
