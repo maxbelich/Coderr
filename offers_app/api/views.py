@@ -1,13 +1,13 @@
 from django.db.models import Min
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
-from rest_framework.generics import ListCreateAPIView, RetrieveAPIView
+from rest_framework.generics import ListCreateAPIView, RetrieveAPIView, RetrieveDestroyAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from offers_app.models import Offer, OfferDetail
 from .filters import OfferFilter
 from .pagination import OfferPagination
-from .permissions import IsBusinessUser
+from .permissions import IsBusinessUser, IsOfferOwner
 from .serializers import (OfferCreateSerializer, OfferListSerializer,
                           OfferDetailSerializer, OfferRetrieveSerializer)
 
@@ -41,7 +41,8 @@ class OfferDetailRetrieveView(RetrieveAPIView):
     serializer_class = OfferDetailSerializer
 
 
-class OfferDetailView(RetrieveAPIView):
+class OfferDetailView(RetrieveDestroyAPIView):
     queryset = Offer.objects.annotate(min_price=Min('details__price'),
                                       min_delivery_time=Min('details__delivery_time_in_days'))
     serializer_class = OfferRetrieveSerializer
+    permission_classes = [IsAuthenticated, IsOfferOwner]
