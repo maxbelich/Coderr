@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from offers_app.models import Offer, OfferDetail
+from offers_app.models import Offer, OfferDetail, OFFER_TYPE_CHOICES
 
 User = get_user_model()
 
@@ -81,3 +81,56 @@ class OfferListSerializer(OfferRetrieveSerializer):
 
     class Meta(OfferRetrieveSerializer.Meta):
         fields = OfferRetrieveSerializer.Meta.fields + ['user_details']
+
+
+class OfferDetailUpdateSerializer(OfferDetailSerializer):
+    price = serializers.DecimalField(
+        max_digits=10, decimal_places=2,
+        coerce_to_string=False, required=False,
+    )
+    offer_type = serializers.ChoiceField(
+        choices=OFFER_TYPE_CHOICES, required=True,
+    )
+
+    class Meta(OfferDetailSerializer.Meta):
+        extra_kwargs = {
+            'title': {'required': False},
+            'revisions': {'required': False},
+            'delivery_time_in_days': {'required': False},
+            'features': {'required': False},
+        }
+
+
+class OfferUpdateSerializer(serializers.ModelSerializer):
+    details = OfferDetailUpdateSerializer(many=True, required=False)
+
+    class Meta:
+        model = Offer
+        fields = ['id', 'title', 'image', 'description', 'details']
+
+    def update(self, instance, validated_data):
+        details_data = validated_data.pop('details', None)
+        instance = super().update(instance, validated_data)
+        if details_data:
+            self._update_details(instance, details_data)
+        return instance
+
+    def _update_details(self, instance, details_data):
+        for detail_data in details_data:
+            offer_type = detail_data.pop('offer_type')
+            detail = instance.details.filter(offer_type=offer_type).first()
+            if not detail:
+                raise serializers.ValidationError(
+                    {'details': f'Detail with offer_type "{offer_type}" not found.'}
+                )
+            for attr, value in detail_data.items():
+                setattr(detail, attr, value)
+            detail.save()
+
+    def validate_details(self, value):
+        for detail in value:
+            if 'offer_type' not in detail:
+                raise serializers.ValidationError(
+                    'Each detail must include an offer_type.'
+                )
+        return value
