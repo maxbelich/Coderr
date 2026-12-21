@@ -1,10 +1,10 @@
 from django.db.models import Q
-from rest_framework.generics import ListCreateAPIView
+from rest_framework.generics import ListCreateAPIView, UpdateAPIView
 from rest_framework.permissions import IsAuthenticated
 
 from orders_app.models import Order
-from .permissions import IsCustomerUser
-from .serializers import OrderCreateSerializer, OrderSerializer
+from .permissions import IsCustomerUser, IsOrderBusinessUser
+from .serializers import OrderCreateSerializer, OrderSerializer, OrderUpdateSerializer
 
 
 class OrderListCreateView(ListCreateAPIView):
@@ -26,3 +26,10 @@ class OrderListCreateView(ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(customer_user=self.request.user)
+
+
+class OrderUpdateView(UpdateAPIView):
+    queryset = Order.objects.all()
+    serializer_class = OrderUpdateSerializer
+    permission_classes = [IsAuthenticated, IsOrderBusinessUser]
+    http_method_names = ['patch', 'options', 'head']
