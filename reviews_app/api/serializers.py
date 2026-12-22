@@ -16,3 +16,12 @@ class ReviewSerializer(serializers.ModelSerializer):
                 'You can only review business users.',
             )
         return value
+
+
+class ReviewUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Review
+        fields = ['rating', 'description']
+
+    def to_representation(self, instance):
+        return ReviewSerializer(instance).data
