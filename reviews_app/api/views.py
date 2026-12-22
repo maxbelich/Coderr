@@ -1,7 +1,9 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
 from rest_framework.exceptions import PermissionDenied
-from rest_framework.generics import ListCreateAPIView, UpdateAPIView
+from rest_framework.generics import (
+    ListCreateAPIView, RetrieveUpdateDestroyAPIView,
+)
 from rest_framework.permissions import IsAuthenticated
 
 from reviews_app.models import Review
@@ -33,8 +35,8 @@ class ReviewListCreateView(ListCreateAPIView):
         serializer.save(reviewer=self.request.user)
 
 
-class ReviewDetailView(UpdateAPIView):
+class ReviewDetailView(RetrieveUpdateDestroyAPIView):
     queryset = Review.objects.all()
     serializer_class = ReviewUpdateSerializer
     permission_classes = [IsAuthenticated, IsReviewOwner]
-    http_method_names = ['patch', 'options', 'head']
+    http_method_names = ['patch', 'delete', 'options', 'head']
