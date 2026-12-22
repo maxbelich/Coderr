@@ -9,3 +9,10 @@ class ReviewSerializer(serializers.ModelSerializer):
         fields = ['id', 'business_user', 'reviewer',
                   'rating', 'description', 'created_at', 'updated_at',]
         read_only_fields = ['id', 'reviewer', 'created_at', 'updated_at',]
+
+    def validate_business_user(self, value):
+        if value.type != 'business':
+            raise serializers.ValidationError(
+                'You can only review business users.',
+            )
+        return value
