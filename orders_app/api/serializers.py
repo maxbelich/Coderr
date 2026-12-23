@@ -6,20 +6,31 @@ from orders_app.models import Order
 
 
 class OrderSerializer(serializers.ModelSerializer):
-    price = serializers.DecimalField(max_digits=10, decimal_places=2, coerce_to_string=False)
+    """Serialize Order instances with numeric price output."""
+
+    price = serializers.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        coerce_to_string=False,
+    )
 
     class Meta:
         model = Order
-        fields = ['id', 'customer_user', 'business_user', 'title',
-                  'revisions', 'delivery_time_in_days', 'price',
-                  'features', 'offer_type', 'status',
-                  'created_at', 'updated_at',]
+        fields = [
+            'id', 'customer_user', 'business_user', 'title',
+            'revisions', 'delivery_time_in_days', 'price',
+            'features', 'offer_type', 'status',
+            'created_at', 'updated_at',
+        ]
 
 
 class OrderCreateSerializer(serializers.Serializer):
+    """Create an Order snapshot from an existing OfferDetail ID."""
+
     offer_detail_id = serializers.IntegerField()
 
     def create(self, validated_data):
+        """Copy OfferDetail fields into a new in-progress Order."""
         detail_id = validated_data['offer_detail_id']
         detail = get_object_or_404(OfferDetail, pk=detail_id)
         return Order.objects.create(
@@ -34,13 +45,17 @@ class OrderCreateSerializer(serializers.Serializer):
         )
 
     def to_representation(self, instance):
+        """Return the full OrderSerializer representation after creation."""
         return OrderSerializer(instance).data
 
 
 class OrderUpdateSerializer(serializers.ModelSerializer):
+    """Allow updating only the status field of an existing Order."""
+
     class Meta:
         model = Order
         fields = ['status']
 
     def to_representation(self, instance):
+        """Return the full OrderSerializer representation after update."""
         return OrderSerializer(instance).data

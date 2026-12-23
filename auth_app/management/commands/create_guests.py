@@ -26,6 +26,8 @@ GUEST_USERS = [
 
 
 class Command(BaseCommand):
+    """Management command to create or reset Coderr guest accounts."""
+
     help = 'Create or reset the default customer and business guest accounts.'
 
     def handle(self, *args, **options):

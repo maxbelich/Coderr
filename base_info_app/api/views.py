@@ -11,9 +11,12 @@ User = get_user_model()
 
 
 class BaseInfoView(APIView):
+    """Return public platform-wide statistics for the landing page."""
+
     permission_classes = [AllowAny]
 
     def get(self, request):
+        """Aggregate review, rating, business profile, and offer metrics."""
         avg_rating = Review.objects.aggregate(avg=Avg('rating'))['avg']
         return Response({
             'review_count': Review.objects.count(),

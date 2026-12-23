@@ -5,6 +5,8 @@ from .models import Offer, OfferDetail
 
 @admin.register(Offer)
 class OfferAdmin(admin.ModelAdmin):
+    """Admin configuration for Offer records."""
+
     list_display = ('id', 'title', 'user', 'created_at', 'updated_at')
     search_fields = ('title', 'description')
     ordering = ('-created_at',)
@@ -12,6 +14,8 @@ class OfferAdmin(admin.ModelAdmin):
 
 @admin.register(OfferDetail)
 class OfferDetailAdmin(admin.ModelAdmin):
+    """Admin configuration for OfferDetail pricing tiers."""
+
     list_display = (
         'id',
         'offer',
@@ -22,3 +26,4 @@ class OfferDetailAdmin(admin.ModelAdmin):
     )
     list_filter = ('offer_type',)
     search_fields = ('title', 'offer__title')
+
