@@ -12,16 +12,16 @@ User = get_user_model()
 
 DEMO_OFFERS = [
     {
-        'title': 'Webentwicklung & Landingpage',
-        'description': 'Moderne, responsive Websites mit sauberem Code.',
+        'title': 'Web Development & Landing Page',
+        'description': 'Modern, responsive websites with clean code.',
         'details': [
             {
                 'offer_type': 'basic',
-                'title': 'Landingpage Basic',
+                'title': 'Landing Page Basic',
                 'revisions': 2,
                 'delivery_time_in_days': 5,
                 'price': Decimal('199.00'),
-                'features': ['Responsive Design', 'Kontaktformular'],
+                'features': ['Responsive Design', 'Contact Form'],
             },
             {
                 'offer_type': 'standard',
@@ -29,21 +29,29 @@ DEMO_OFFERS = [
                 'revisions': 4,
                 'delivery_time_in_days': 10,
                 'price': Decimal('499.00'),
-                'features': ['Bis zu 5 Seiten', 'SEO-Basis', 'Responsive Design'],
+                'features': [
+                    'Up to 5 Pages',
+                    'Basic SEO',
+                    'Responsive Design',
+                ],
             },
             {
                 'offer_type': 'premium',
-                'title': 'Web-App Premium',
+                'title': 'Web App Premium',
                 'revisions': -1,
                 'delivery_time_in_days': 14,
                 'price': Decimal('999.00'),
-                'features': ['Unbegrenzte Revisionen', 'API-Anbindung', 'Speed-Tuning'],
+                'features': [
+                    'Unlimited Revisions',
+                    'API Integration',
+                    'Performance Tuning',
+                ],
             },
         ],
     },
     {
         'title': 'UI/UX Design & Prototyping',
-        'description': 'Nutzerfreundliche Interfaces und klickbare Prototypen.',
+        'description': 'User-friendly interfaces and clickable prototypes.',
         'details': [
             {
                 'offer_type': 'basic',
@@ -51,7 +59,7 @@ DEMO_OFFERS = [
                 'revisions': 2,
                 'delivery_time_in_days': 3,
                 'price': Decimal('149.00'),
-                'features': ['3 Screens', 'Figma-Datei'],
+                'features': ['3 Screens', 'Figma File'],
             },
             {
                 'offer_type': 'standard',
@@ -59,7 +67,11 @@ DEMO_OFFERS = [
                 'revisions': 5,
                 'delivery_time_in_days': 7,
                 'price': Decimal('399.00'),
-                'features': ['8 Screens', 'Komponenten', 'Clickable Prototype'],
+                'features': [
+                    '8 Screens',
+                    'Components',
+                    'Clickable Prototype',
+                ],
             },
             {
                 'offer_type': 'premium',
@@ -67,7 +79,11 @@ DEMO_OFFERS = [
                 'revisions': -1,
                 'delivery_time_in_days': 12,
                 'price': Decimal('799.00'),
-                'features': ['Unbegrenzte Revisionen', 'Design System', 'Dev Handoff'],
+                'features': [
+                    'Unlimited Revisions',
+                    'Design System',
+                    'Dev Handoff',
+                ],
             },
         ],
     },
@@ -75,7 +91,7 @@ DEMO_OFFERS = [
 
 DEMO_ORDERS = [
     {
-        'offer_title': 'Webentwicklung & Landingpage',
+        'offer_title': 'Web Development & Landing Page',
         'offer_type': 'basic',
         'status': 'in_progress',
     },
@@ -88,12 +104,16 @@ DEMO_ORDERS = [
 
 DEMO_REVIEW = {
     'rating': 5,
-    'description': 'Schnelle Umsetzung und sehr gute Kommunikation.',
+    'description': 'Fast delivery and great communication.',
 }
 
 
 class Command(BaseCommand):
-    help = 'Seed idempotent demo offers, orders and a review for guest accounts.'
+    """Management command to seed idempotent demo data for guest accounts."""
+
+    help = (
+        'Seed idempotent demo offers, orders and a review for guest accounts.'
+    )
 
     def handle(self, *args, **options):
         """Ensure guest accounts and seed idempotent demo data."""
