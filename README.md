@@ -1,6 +1,6 @@
 # Coderr Backend
 
-REST API backend for **Coderr**, a freelance service marketplace built with Python, Django, and Django REST Framework. It provides token-based authentication for `customer` and `business` accounts, user profiles with media uploads, three-tier service offers with filtering and pagination, order management, customer reviews, and platform-wide statistics.
+REST API backend for **Coderr**, a freelance service marketplace built with Python, Django, and Django REST Framework for the [Coderr Frontend](https://github.com/Developer-Akademie-Backendkurs/project.Coderr). It provides token-based authentication for `customer` and `business` accounts, user profiles with media uploads, three-tier service offers with filtering and pagination, order management, customer reviews, and platform-wide statistics.
 
 ## Table of Contents
 
@@ -63,9 +63,15 @@ REST API backend for **Coderr**, a freelance service marketplace built with Pyth
    ```
 
 7. **Verify the API is running:**
+
+   **Terminal:**
    ```bash
    curl http://127.0.0.1:8000/api/base-info/
    ```
+
+   **or:**
+   [http://127.0.0.1:8000/api/base-info/](http://127.0.0.1:8000/api/base-info/)
+
    Expected response on a fresh database (`200 OK`):
    ```json
    {
