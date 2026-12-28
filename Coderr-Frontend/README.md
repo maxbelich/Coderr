@@ -86,6 +86,15 @@ The generated browser files are located in:
 dist/coderr-frontend/browser/
 ```
 
+## Fonts
+
+This project uses locally hosted Inter Regular (400) and Bold (700)
+in WOFF2 format.
+
+- Source: [Inter 4.1](https://github.com/rsms/inter/releases/tag/v4.1)
+- Copyright: © 2016 The Inter Project Authors
+- License: [SIL Open Font License 1.1](https://github.com/rsms/inter/blob/v4.1/LICENSE.txt)
+
 ## Backend
 
 The Django REST API is located in the
