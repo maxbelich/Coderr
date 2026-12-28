@@ -1,22 +1,123 @@
-// Green
-$color-green-100: #deffd6;
-$color-green-400: #34c591;
-$color-green-500: #01b676;
-$color-green-600: #018959;
-
-// Gray
-$color-gray-100: #f6f6ff;
-$color-gray-200: #d7e1e9;
-$color-gray-300: #bfbfbf;
-$color-gray-400: #99acb3;
-$color-gray-500: #7d7f80;
-$color-gray-800: #2b2b2b;
-
-// Red
-$color-red-100: #fff4f5;
-$color-red-500: #de3c3f;
-
 // Neutral
 $color-white: #ffffff;
-$color-off-white: #fbfdff;
 $color-black: #000000;
+
+// Warm gray
+$color-warm-gray-50: #fafaf6;
+$color-warm-gray-100: #f7f7f2;
+$color-warm-gray-200: #dfdfd9;
+
+// Cool gray
+$color-cool-gray-300: #b6b6c5;
+$color-cool-gray-500: #595b68;
+$color-cool-gray-600: #393a47;
+$color-cool-gray-700: #20212d;
+$color-cool-gray-800: #141520;
+$color-cool-gray-900: #11121a;
+$color-cool-gray-950: #09091b;
+
+// Violet
+$color-violet-100: #eae7ff;
+$color-violet-500: #6242e8;
+
+// Lime
+$color-lime-100: #ecf7d8;
+$color-lime-400: #c3fa62;
+
+// Proposed interaction colors and dark error text
+$color-violet-600: #5032ce;
+$color-lime-500: #afe34f;
+$color-red-300: #ff9a9f;
+
+// Studio library red, proposed for light error text
+$color-red-600: #c63239;
+
+// Studio confirmation dialog
+$dialog-backdrop: rgba($color-cool-gray-950, 0.64);
+
+// Theme roles for the global theme stylesheet.
+// Hover, focus, disabled, error and shadow values are implementation choices.
+$theme-light: (
+  background: $color-warm-gray-100,
+  surface: $color-white,
+  text: $color-cool-gray-800,
+  text-muted: $color-cool-gray-500,
+  border: $color-warm-gray-200,
+  accent: $color-violet-500,
+  accent-hover: $color-violet-600,
+  on-accent: $color-white,
+  focus-ring: $color-violet-500,
+  disabled: $color-warm-gray-200,
+  on-disabled: $color-cool-gray-500,
+  success: $color-lime-400,
+  on-success: $color-cool-gray-800,
+  error-text: $color-red-600,
+  shadow-overlay: 0 12px 32px rgba($color-cool-gray-950, 0.12),
+);
+
+$theme-dark: (
+  background: $color-cool-gray-900,
+  surface: $color-cool-gray-700,
+  text: $color-warm-gray-50,
+  text-muted: $color-cool-gray-300,
+  border: $color-cool-gray-600,
+  accent: $color-lime-400,
+  accent-hover: $color-lime-500,
+  on-accent: $color-cool-gray-800,
+  focus-ring: $color-lime-400,
+  disabled: $color-cool-gray-600,
+  on-disabled: $color-cool-gray-300,
+  success: $color-lime-400,
+  on-success: $color-cool-gray-800,
+  error-text: $color-red-300,
+  shadow-overlay: 0 12px 32px rgba($color-black, 0.32),
+);
+
+// Use an offset to keep the ring separate from filled buttons.
+$focus-ring-width: 2px;
+$focus-ring-offset: 3px;
+
+// Spacing
+$spacing-9: 9px;
+$spacing-10: 10px;
+$spacing-13: 13px;
+$spacing-14: 14px;
+$spacing-20: 20px;
+$spacing-22: 22px;
+$spacing-96: 96px;
+
+// Border radius
+$radius-11: 11px;
+$radius-14: 14px;
+$radius-16: 16px;
+$radius-20: 20px;
+$radius-25: 25px;
+
+// Component sizes
+$input-height: 48px;
+$button-height: 50px;
+$header-height: 85px;
+$footer-height: 86px;
+
+// Layout
+$content-max-width: 1248px;
+
+// Font family
+$font-family-primary: 'Inter', sans-serif;
+
+// Font weights
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+// Font sizes
+$font-size-15: 0.9375rem;
+$font-size-16: 1rem;
+$font-size-18: 1.125rem;
+$font-size-20: 1.25rem;
+$font-size-28: 1.75rem;
+$font-size-38: 2.375rem;
+$font-size-48: 3rem;
+$font-size-88: 5.5rem;
+
+// Figma uses automatic line height. Keep the font's native metrics.
+$line-height-auto: normal;
