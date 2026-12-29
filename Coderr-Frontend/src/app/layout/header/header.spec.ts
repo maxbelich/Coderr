@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { vi } from 'vitest';
 
 import { routes } from '../../app.routes';
+import { ThemeService } from '../../shared/services/theme.service';
 import { Header } from './header';
 
 describe('Header', () => {
@@ -10,10 +12,22 @@ describe('Header', () => {
   let router: Router;
   let host: HTMLElement;
 
+  const themeService = {
+    toggleTheme: vi.fn(),
+  };
+
   beforeEach(async () => {
+    themeService.toggleTheme.mockClear();
+
     await TestBed.configureTestingModule({
       imports: [Header],
-      providers: [provideRouter(routes)],
+      providers: [
+        provideRouter(routes),
+        {
+          provide: ThemeService,
+          useValue: themeService,
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Header);
@@ -29,7 +43,7 @@ describe('Header', () => {
   });
 
   it('should render the correct navigation links', () => {
-    const links = Array.from(host.querySelectorAll('a'));
+    const links = Array.from(host.querySelectorAll('nav a'));
 
     const navigationLinks = links.map(link => ({
       text: link.textContent?.trim(),
@@ -37,11 +51,31 @@ describe('Header', () => {
     }));
 
     expect(navigationLinks).toEqual([
-      { text: 'Coderr', href: '/' },
-      { text: 'Angebote', href: '/offers' },
+      { text: 'Angebote entdecken', href: '/offers' },
       { text: 'Anmelden', href: '/login' },
       { text: 'Registrieren', href: '/registration' },
     ]);
+  });
+
+  it('should provide an accessible link to the home page', () => {
+    const brand = host.querySelector('a[href="/"]');
+
+    expect(brand?.getAttribute('aria-label')).toBe('Coderr – Startseite');
+  });
+
+  it('should provide an accessible theme toggle button', () => {
+    const button = host.querySelector('.theme-toggle');
+
+    expect(button?.getAttribute('type')).toBe('button');
+    expect(button?.getAttribute('aria-label')).toBe('Farbschema wechseln');
+  });
+
+  it('should toggle the theme when the button is clicked', () => {
+    const button = host.querySelector<HTMLButtonElement>('.theme-toggle');
+
+    button?.click();
+
+    expect(themeService.toggleTheme).toHaveBeenCalledTimes(1);
   });
 
   it('should update the active link after navigation', async () => {

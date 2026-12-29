@@ -1,0 +1,122 @@
+@use '../../../shared-styles' as styles;
+
+header {
+  padding-inline: styles.fluid(22, 96, 390, 1440);
+  border-bottom: 1px solid var(--coderr-border);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: styles.fluid(24, 96, 1090, 1440);
+
+  max-width: styles.$content-max-width;
+  min-height: calc(#{styles.$header-height} - 1px);
+  margin-inline: auto;
+}
+
+.header-brand {
+  flex-shrink: 0;
+  width: 149px;
+  height: 34px;
+
+  background: var(--coderr-logo) center / contain no-repeat;
+}
+
+nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: styles.$spacing-20;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: styles.fluid(16, 48, 1090, 1440);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  color: var(--coderr-text);
+  font-size: styles.$font-size-16;
+  font-weight: styles.$font-weight-bold;
+  text-decoration: none;
+
+  &:not(.registration-link).active {
+    color: var(--coderr-accent);
+  }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--coderr-text);
+
+  cursor: pointer;
+}
+
+.theme-icon,
+.arrow-icon {
+  display: block;
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.theme-icon {
+  mask-image: var(--coderr-theme-icon);
+}
+
+.arrow-icon {
+  mask-image: url('/icons/arrow-right.svg');
+}
+
+nav .registration-link {
+  gap: styles.$spacing-20;
+
+  min-height: styles.$button-height;
+  padding-inline: styles.$spacing-20;
+
+  border-radius: styles.$radius-25;
+  background-color: var(--coderr-accent);
+  color: var(--coderr-on-accent);
+}
+
+@media (hover: hover) {
+  nav a:not(.registration-link):hover {
+    color: var(--coderr-accent);
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--coderr-border);
+  }
+
+  nav .registration-link:hover {
+    background-color: var(--coderr-accent-hover);
+  }
+}
