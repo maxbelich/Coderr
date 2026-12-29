@@ -1,11 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideRouter, RouterOutlet } from '@angular/router';
+import { provideRouter, Router, RouterOutlet } from '@angular/router';
 
 import { App } from './app';
 import { routes } from './app.routes';
 import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
+import { Toast } from './shared/components/toast/toast';
+import { ToastService } from './shared/services/toast.service';
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
@@ -58,6 +60,31 @@ describe('App', () => {
       'app-header',
       'main',
       'app-footer',
+      'app-toast',
     ]);
+  });
+
+  it('should keep the global toast and its message across route changes', async () => {
+    const router = TestBed.inject(Router);
+    const service = TestBed.inject(ToastService);
+    const host = fixture.nativeElement as HTMLElement;
+
+    await router.navigateByUrl('/');
+    service.error('Speichern fehlgeschlagen.');
+    await fixture.whenStable();
+
+    const toast = host.querySelector('app-toast');
+    expect(toast?.querySelector('[role="alert"]')?.textContent).toContain(
+      'Speichern fehlgeschlagen.',
+    );
+
+    expect(await router.navigateByUrl('/login')).toBe(true);
+    await fixture.whenStable();
+
+    expect(fixture.debugElement.queryAll(By.directive(Toast))).toHaveLength(1);
+    expect(host.querySelector('app-toast')).toBe(toast);
+    expect(toast?.querySelector('[role="alert"]')?.textContent).toContain(
+      'Speichern fehlgeschlagen.',
+    );
   });
 });
