@@ -3,6 +3,14 @@
 @mixin apply-theme($scheme, $theme) {
   color-scheme: $scheme;
 
+  --coderr-logo: url('/logo/coderr-#{$scheme}.svg');
+
+  @if $scheme == dark {
+    --coderr-theme-icon: url('/icons/sun.svg');
+  } @else {
+    --coderr-theme-icon: url('/icons/moon.svg');
+  }
+
   @each $name, $value in $theme {
     --coderr-#{$name}: #{$value};
   }

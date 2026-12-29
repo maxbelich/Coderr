@@ -1,29 +1,77 @@
 <header>
-  <a routerLink="/">Coderr</a>
-
-  <nav aria-label="Hauptnavigation">
+  <div class="header-content" [class.mobile]="isMobile()">
     <a
-      routerLink="/offers"
-      routerLinkActive="active"
-      ariaCurrentWhenActive="page"
-    >
-      Angebote
-    </a>
+      class="header-brand"
+      routerLink="/"
+      aria-label="Coderr – Startseite"
+    ></a>
 
-    <a
-      routerLink="/login"
-      routerLinkActive="active"
-      ariaCurrentWhenActive="page"
-    >
-      Anmelden
-    </a>
+    @if (isMobile()) {
+      <div class="mobile-actions">
+        <ng-container [ngTemplateOutlet]="themeButton" />
 
-    <a
-      routerLink="/registration"
-      routerLinkActive="active"
-      ariaCurrentWhenActive="page"
+        <button
+          #menuToggle
+          class="menu-toggle"
+          type="button"
+          aria-controls="main-navigation"
+          [attr.aria-expanded]="isMenuOpen()"
+          [attr.aria-label]="isMenuOpen() ? 'Menü schließen' : 'Menü öffnen'"
+          (click)="toggleMenu()"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    }
+
+    <nav
+      id="main-navigation"
+      aria-label="Hauptnavigation"
+      [class.open]="isMenuOpen()"
     >
-      Registrieren
-    </a>
-  </nav>
+      <a
+        routerLink="/offers"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        Angebote entdecken
+      </a>
+
+      <div class="header-actions">
+        @if (!isMobile()) {
+          <ng-container [ngTemplateOutlet]="themeButton" />
+        }
+
+        <a
+          routerLink="/login"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          Anmelden
+        </a>
+
+        <a
+          class="registration-link"
+          routerLink="/registration"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          Registrieren
+
+          <span class="arrow-icon" aria-hidden="true"></span>
+        </a>
+      </div>
+    </nav>
+  </div>
 </header>
+
+<ng-template #themeButton>
+  <button
+    class="theme-toggle"
+    type="button"
+    aria-label="Farbschema wechseln"
+    (click)="themeService.toggleTheme()"
+  >
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</ng-template>
