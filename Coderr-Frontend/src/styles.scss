@@ -1,9 +1,16 @@
 @use 'shared-styles' as shared;
 @use 'shared-styles/fonts';
+@use 'shared-styles/themes';
 
 body {
   margin: 0;
+  background-color: var(--coderr-background);
+  color: var(--coderr-text);
   font-family: shared.$font-family-primary;
+}
+
+a {
+  color: var(--coderr-accent);
 }
 
 button,

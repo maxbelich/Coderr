@@ -1,0 +1,25 @@
+@use 'variables' as variables;
+
+@mixin apply-theme($scheme, $theme) {
+  color-scheme: $scheme;
+
+  @each $name, $value in $theme {
+    --coderr-#{$name}: #{$value};
+  }
+}
+
+:root {
+  @include apply-theme(light, variables.$theme-light);
+
+  --coderr-dialog-backdrop: #{variables.$dialog-backdrop};
+}
+
+:root[data-theme='dark'] {
+  @include apply-theme(dark, variables.$theme-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    @include apply-theme(dark, variables.$theme-dark);
+  }
+}
