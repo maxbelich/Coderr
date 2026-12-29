@@ -1,0 +1,23 @@
+<dialog #dialog class="confirmation-dialog" [attr.aria-label]="title()">
+  <header class="dialog-header">
+    <h2>{{ title() }}</h2>
+
+    <button class="close-button" type="button" aria-label="Dialog schließen" (click)="cancel()">
+      <span class="close-icon" aria-hidden="true">×</span>
+    </button>
+  </header>
+
+  <div class="dialog-content">
+    <ng-content></ng-content>
+  </div>
+
+  <footer class="dialog-actions">
+    <button appButton (click)="confirm()">
+      {{ confirmLabel() }}
+    </button>
+
+    <button class="cancel-button" type="button" (click)="cancel()">
+      {{ cancelLabel() }}
+    </button>
+  </footer>
+</dialog>
