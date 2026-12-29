@@ -1,4 +1,9 @@
-<dialog #dialog class="confirmation-dialog" [attr.aria-label]="title()">
+<dialog
+  #dialog
+  class="confirmation-dialog"
+  [attr.aria-label]="title()"
+  (cancel)="onCancel($event)"
+>
   <header class="dialog-header">
     <h2>{{ title() }}</h2>
 
@@ -16,7 +21,7 @@
       {{ confirmLabel() }}
     </button>
 
-    <button class="cancel-button" type="button" (click)="cancel()">
+    <button class="cancel-button" type="button" autofocus (click)="cancel()">
       {{ cancelLabel() }}
     </button>
   </footer>

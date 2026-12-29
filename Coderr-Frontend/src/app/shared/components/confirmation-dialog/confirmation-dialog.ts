@@ -42,4 +42,9 @@ export class ConfirmationDialog {
     this.close();
     this.cancelled.emit();
   }
+
+  protected onCancel(event: Event): void {
+    event.preventDefault();
+    this.cancel();
+  }
 }

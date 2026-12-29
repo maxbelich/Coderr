@@ -96,6 +96,13 @@ describe('ConfirmationDialog', () => {
     expect(closeButton.getAttribute('aria-label')).toBe('Dialog schließen');
   });
 
+  it('should use the cancel button as the only autofocus target', () => {
+    const autofocusTargets = dialog.querySelectorAll('[autofocus]');
+
+    expect(autofocusTargets).toHaveLength(1);
+    expect(autofocusTargets[0]).toBe(cancelButton);
+  });
+
   it('should open the dialog as a modal', () => {
     component.open();
 
@@ -159,5 +166,33 @@ describe('ConfirmationDialog', () => {
     component.close();
 
     expect(fixture.componentInstance.cancelCount).toBe(0);
+  });
+
+  it('should prevent the default behavior of the native cancel event', () => {
+    component.open();
+
+    const event = new Event('cancel', { cancelable: true });
+
+    dialog.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('should close the dialog once on a native cancel event', () => {
+    component.open();
+
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+
+    expect(dialog.close).toHaveBeenCalledOnce();
+    expect(dialog.open).toBe(false);
+  });
+
+  it('should emit only cancelled once on a native cancel event', () => {
+    component.open();
+
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+
+    expect(fixture.componentInstance.cancelCount).toBe(1);
+    expect(fixture.componentInstance.confirmCount).toBe(0);
   });
 });
