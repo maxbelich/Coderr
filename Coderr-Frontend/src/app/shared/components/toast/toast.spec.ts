@@ -293,4 +293,45 @@ describe('Toast', () => {
     expect(service.currentToast()?.message).toBe('B');
     expect(animate).toHaveBeenCalledTimes(3);
   });
+
+  it('should still allow dismissal after a motion preference change', () => {
+    let reduced = true;
+
+    vi.stubGlobal('matchMedia', () => ({ matches: reduced }));
+
+    const container = host.querySelector<HTMLElement>('.toast-container')!;
+
+    const animate = vi.fn(() => ({
+      cancel: vi.fn(),
+      onfinish: null as (() => void) | null,
+    }));
+
+    Object.defineProperty(container, 'animate', { value: animate });
+
+    try {
+      service.success('A');
+      service.error('B');
+      fixture.detectChanges();
+
+      reduced = false;
+
+      getCloseButton().click();
+      fixture.detectChanges();
+
+      animate.mock.results[0].value.onfinish!();
+      fixture.detectChanges();
+
+      expect(service.currentToast()?.message).toBe('B');
+
+      getCloseButton().click();
+
+      expect(animate).toHaveBeenCalledTimes(3);
+
+      animate.mock.results[2].value.onfinish!();
+
+      expect(service.currentToast()).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
