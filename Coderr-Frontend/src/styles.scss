@@ -1,14 +1,3 @@
 @use 'shared-styles/fonts';
-@use 'shared-styles/variables' as v;
-
-body {
-  margin: 0;
-  font-family: v.$font-family-primary;
-}
-
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-}
+@use 'shared-styles/themes';
+@use 'shared-styles/base';
