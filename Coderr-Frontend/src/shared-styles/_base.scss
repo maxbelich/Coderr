@@ -1,0 +1,48 @@
+@use 'variables' as variables;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--coderr-background);
+  color: var(--coderr-text);
+  font-family: variables.$font-family-primary;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--coderr-accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: variables.$focus-ring-width solid var(--coderr-focus-ring);
+  outline-offset: variables.$focus-ring-offset;
+}
