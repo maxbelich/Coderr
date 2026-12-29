@@ -1,0 +1,43 @@
+@use 'variables' as styles;
+
+.app-input {
+  --input-border: color-mix(
+    in srgb,
+    var(--coderr-text-muted) 70%,
+    var(--coderr-background)
+  );
+
+  width: 100%;
+  min-width: 0;
+  min-height: styles.$input-height;
+  padding-inline: styles.$spacing-14;
+
+  border: 1px solid var(--input-border);
+  border-radius: styles.$radius-11;
+
+  background-color: var(--coderr-background);
+  color: var(--coderr-text);
+
+  font-size: styles.$font-size-15;
+  font-weight: styles.$font-weight-regular;
+
+  &::placeholder {
+    color: var(--coderr-text-muted);
+    opacity: 1;
+  }
+
+  &:focus {
+    border-color: var(--coderr-accent);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--coderr-error-text);
+  }
+
+  &:disabled {
+    background-color: var(--coderr-disabled);
+    color: var(--coderr-on-disabled);
+
+    cursor: not-allowed;
+  }
+}
