@@ -1,0 +1,48 @@
+@use '../../../shared-styles' as styles;
+
+footer {
+  padding-inline: styles.fluid(22, 96, 390, 1440);
+  color: var(--coderr-text-muted);
+  font-size: styles.$font-size-15;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: styles.$content-max-width;
+  min-height: styles.$footer-height;
+  margin-inline: auto;
+  padding-block: 16px;
+}
+
+.footer-brand {
+  display: block;
+  width: 56px;
+  aspect-ratio: 149 / 34;
+  background: var(--coderr-logo) center / contain no-repeat;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &.active {
+    color: var(--coderr-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

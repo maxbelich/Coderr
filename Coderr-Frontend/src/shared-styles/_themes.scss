@@ -3,6 +3,8 @@
 @mixin apply-theme($scheme, $theme) {
   color-scheme: $scheme;
 
+  --coderr-logo: url('/logo/coderr-#{$scheme}.svg');
+
   @each $name, $value in $theme {
     --coderr-#{$name}: #{$value};
   }
