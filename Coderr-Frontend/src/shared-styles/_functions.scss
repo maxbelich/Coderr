@@ -1,0 +1,24 @@
+@use 'sass:math';
+
+@function rem($value) {
+  @return math.div($value, 16) * 1rem;
+}
+
+@function fluid($min, $max, $min-width: 320, $max-width: 1440) {
+  @if $min-width >= $max-width {
+    @error 'The minimum viewport width must be smaller than the maximum viewport width.';
+  }
+
+  @if $min > $max {
+    @error 'The minimum value must not exceed the maximum value.';
+  }
+
+  $slope: math.div($max - $min, $max-width - $min-width);
+  $intercept: $min - $slope * $min-width;
+
+  @return clamp(
+    rem($min),
+    rem($intercept) + $slope * 100vw,
+    rem($max)
+  );
+}
