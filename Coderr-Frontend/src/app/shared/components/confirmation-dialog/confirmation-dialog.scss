@@ -1,0 +1,152 @@
+@use '../../../../shared-styles' as styles;
+
+.confirmation-dialog {
+  width: min(552px, 100% - 28px);
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin-block: auto;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  padding: 48px styles.$spacing-22 32px;
+
+  border: none;
+  border-radius: styles.$radius-20 0 0 styles.$radius-20;
+
+  background-color: var(--coderr-surface);
+  color: var(--coderr-text);
+  box-shadow: var(--coderr-shadow-overlay);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background-color: styles.$dialog-backdrop;
+  }
+}
+
+.dialog-header {
+  margin-bottom: 36px;
+
+  h2 {
+    font-size: styles.$font-size-28;
+    font-weight: styles.$font-weight-bold;
+    line-height: styles.$line-height-auto;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: transparent;
+  color: var(--coderr-text);
+
+  cursor: pointer;
+}
+
+.close-icon {
+  font-size: styles.$font-size-28;
+  font-weight: styles.$font-weight-regular;
+  line-height: 1;
+}
+
+.dialog-content {
+  margin-bottom: 40px;
+
+  font-size: styles.$font-size-16;
+  line-height: styles.$line-height-auto;
+
+  overflow-wrap: anywhere;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: styles.$spacing-14;
+
+  button[appButton] {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+.cancel-button {
+  align-self: flex-start;
+
+  min-height: 44px;
+  padding: 0;
+
+  border: none;
+
+  background-color: transparent;
+  color: var(--coderr-text-muted);
+
+  font-size: styles.$font-size-16;
+  font-weight: styles.$font-weight-regular;
+  line-height: styles.$line-height-auto;
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .close-button:hover:not(:disabled) {
+    background-color: var(--coderr-border);
+  }
+
+  .cancel-button:hover:not(:disabled) {
+    color: var(--coderr-text);
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 600px) {
+  .dialog-header h2 {
+    font-size: 1.4375rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confirmation-dialog[open] {
+    animation: slide-in 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    &::backdrop {
+      animation: fade-in 300ms ease-out;
+    }
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(calc(100% + 96px));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
