@@ -9,6 +9,10 @@ import { Button } from './button';
     <button appButton>Speichern</button>
     <button appButton type="submit">Anmelden</button>
     <button appButton disabled (click)="handleClick()">Bestellen</button>
+    <button appButton variant="secondary">Als Gast ausprobieren</button>
+    <button appButton variant="secondary" disabled (click)="handleClick()">
+      Abbrechen
+    </button>
   `,
 })
 class TestHost {
@@ -54,6 +58,24 @@ describe('Button', () => {
 
   it('should prevent clicks when disabled', () => {
     buttons[2].click();
+
+    expect(fixture.componentInstance.clickCount).toBe(0);
+  });
+
+  it('should use primary as the default variant', () => {
+    expect(buttons[0].getAttribute('data-variant')).toBe('primary');
+  });
+
+  it('should support the secondary variant', () => {
+    expect(buttons[3].getAttribute('data-variant')).toBe('secondary');
+  });
+
+  it('should render the secondary button content', () => {
+    expect(buttons[3].textContent?.trim()).toBe('Als Gast ausprobieren');
+  });
+
+  it('should prevent clicks on disabled secondary buttons', () => {
+    buttons[4].click();
 
     expect(fixture.componentInstance.clickCount).toBe(0);
   });
