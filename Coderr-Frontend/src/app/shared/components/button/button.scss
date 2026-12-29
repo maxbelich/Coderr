@@ -1,0 +1,51 @@
+@use '../../../../shared-styles' as styles;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: styles.$spacing-10;
+
+  min-height: styles.$button-height;
+  padding-inline: styles.$spacing-20;
+
+  border: none;
+  border-radius: styles.$radius-25;
+
+  font-size: styles.$font-size-16;
+  font-weight: styles.$font-weight-bold;
+  line-height: styles.$line-height-auto;
+
+  cursor: pointer;
+}
+
+:host([data-variant='primary']) {
+  background-color: var(--coderr-accent);
+  color: var(--coderr-on-accent);
+}
+
+:host([data-variant='secondary']) {
+  background-color: var(--coderr-border);
+  color: var(--coderr-text);
+}
+
+@media (hover: hover) {
+  :host([data-variant='primary']:hover:not(:disabled)) {
+    background-color: var(--coderr-accent-hover);
+  }
+
+  :host([data-variant='secondary']:hover:not(:disabled)) {
+    background-color: color-mix(
+      in srgb,
+      var(--coderr-border) 90%,
+      var(--coderr-text)
+    );
+  }
+}
+
+:host(:disabled) {
+  background-color: var(--coderr-disabled);
+  color: var(--coderr-on-disabled);
+
+  cursor: not-allowed;
+}
