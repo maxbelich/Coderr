@@ -1,0 +1,25 @@
+@use '../../../../shared-styles' as styles;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: styles.$spacing-9;
+
+  min-width: 0;
+}
+
+label {
+  color: var(--coderr-text);
+  font-size: styles.rem(14);
+  font-weight: styles.$font-weight-bold;
+  line-height: styles.$line-height-auto;
+}
+
+.error-message {
+  color: var(--coderr-error-text);
+  font-size: styles.rem(14);
+  font-weight: styles.$font-weight-regular;
+  line-height: styles.$line-height-auto;
+
+  overflow-wrap: anywhere;
+}

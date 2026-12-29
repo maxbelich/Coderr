@@ -1,0 +1,11 @@
+<label [attr.for]="inputId()">
+  {{ label() }}
+</label>
+
+<ng-content></ng-content>
+
+@if (error(); as message) {
+  <p class="error-message" [id]="errorId()" role="alert">
+    {{ message }}
+  </p>
+}
