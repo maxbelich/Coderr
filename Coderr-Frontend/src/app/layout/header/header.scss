@@ -57,7 +57,8 @@ nav a {
   }
 }
 
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -75,6 +76,7 @@ nav a {
 }
 
 .theme-icon,
+.menu-icon,
 .arrow-icon {
   display: block;
   flex-shrink: 0;
@@ -92,6 +94,14 @@ nav a {
   mask-image: var(--coderr-theme-icon);
 }
 
+.menu-icon {
+  mask-image: url('/icons/menu.svg');
+}
+
+.menu-toggle[aria-expanded='true'] .menu-icon {
+  mask-image: url('/icons/close.svg');
+}
+
 .arrow-icon {
   mask-image: url('/icons/arrow-right.svg');
 }
@@ -107,12 +117,49 @@ nav .registration-link {
   color: var(--coderr-on-accent);
 }
 
+.mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: styles.$spacing-10;
+}
+
+.header-content.mobile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: calc(#{styles.$header-height} - 1px);
+  gap: 0;
+
+  .header-brand {
+    width: min(149px, 100%);
+  }
+
+  nav {
+    display: none;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: styles.$spacing-10;
+    padding-block: styles.$spacing-10 styles.$spacing-22;
+
+    &.open {
+      display: flex;
+    }
+  }
+
+  .header-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: styles.$spacing-10;
+  }
+}
+
 @media (hover: hover) {
   nav a:not(.registration-link):hover {
     color: var(--coderr-accent);
   }
 
-  .theme-toggle:hover {
+  .theme-toggle:hover,
+  .menu-toggle:hover {
     background-color: var(--coderr-border);
   }
 
