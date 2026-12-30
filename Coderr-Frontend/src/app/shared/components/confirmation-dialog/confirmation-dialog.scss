@@ -73,6 +73,11 @@
   overflow-wrap: anywhere;
 }
 
+.loading-status {
+  margin-bottom: styles.$spacing-22;
+  border-radius: styles.$radius-20;
+}
+
 .dialog-actions {
   display: flex;
   flex-direction: column;
@@ -102,6 +107,13 @@
   overflow-wrap: anywhere;
 
   cursor: pointer;
+}
+
+.close-button:disabled,
+.cancel-button:disabled {
+  color: var(--coderr-on-disabled);
+
+  cursor: not-allowed;
 }
 
 @media (hover: hover) {
