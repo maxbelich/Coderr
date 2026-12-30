@@ -1,1 +1,61 @@
-<h1>Anmelden</h1>
+<div class="login-layout">
+  <img
+    class="login-illustration"
+    src="images/login.svg"
+    alt=""
+    width="602"
+    height="540"
+  />
+
+  <section class="login-content" aria-labelledby="login-title">
+    <h1 id="login-title">Anmelden</h1>
+
+    <form (submit)="onSubmit($event)" novalidate>
+      <div class="login-fields">
+        <app-form-field
+          label="Benutzername"
+          inputId="login-username"
+          [error]="usernameError()"
+        >
+          <input
+            appInput
+            id="login-username"
+            type="text"
+            autocomplete="username"
+            placeholder="Dein Benutzername"
+            [formField]="loginForm.username"
+          />
+        </app-form-field>
+
+        <app-form-field
+          label="Passwort"
+          inputId="login-password"
+          [error]="passwordError()"
+        >
+          <input
+            appInput
+            id="login-password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••••"
+            [formField]="loginForm.password"
+          />
+        </app-form-field>
+      </div>
+
+      <div class="login-actions">
+        <button appButton type="submit">
+          Anmelden
+        </button>
+
+        <button appButton type="button" variant="secondary" disabled>
+          Als Gast ausprobieren
+        </button>
+      </div>
+    </form>
+
+    <a routerLink="/registration">
+      Neu hier? Konto erstellen
+    </a>
+  </section>
+</div>
