@@ -1,0 +1,94 @@
+@use '../../../shared-styles' as styles;
+
+:host {
+  display: block;
+  padding-block: styles.fluid(40, 82, 390, 1440);
+  padding-inline: styles.fluid(22, 96, 390, 1440);
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 602px) minmax(0, 492px);
+  align-items: start;
+  gap: styles.fluid(48, 116, 1090, 1440);
+
+  max-width: styles.$content-max-width;
+  margin-inline: auto;
+}
+
+.login-illustration {
+  width: 100%;
+  height: auto;
+}
+
+.login-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  min-width: 0;
+}
+
+h1 {
+  margin-bottom: 48px;
+
+  font-size: styles.fluid(34, 48, 390, 1440);
+  font-weight: styles.$font-weight-bold;
+  line-height: styles.$line-height-auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: styles.$spacing-20;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.login-error {
+  color: var(--coderr-error-text);
+  font-size: styles.rem(14);
+  line-height: styles.$line-height-auto;
+
+  overflow-wrap: anywhere;
+}
+
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+a {
+  align-self: flex-start;
+  margin-top: 40px;
+
+  font-size: styles.$font-size-16;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+@include styles.tablet {
+  .login-layout {
+    grid-template-columns: minmax(0, 492px);
+    justify-content: center;
+  }
+
+  .login-illustration {
+    display: none;
+  }
+}
