@@ -10,8 +10,13 @@
   <section class="login-content" aria-labelledby="login-title">
     <h1 id="login-title">Anmelden</h1>
 
-    <form (submit)="onSubmit($event)" novalidate>
-      <div class="login-fields">
+    <form
+      (submit)="onSubmit($event)"
+      (input)="clearLoginError()"
+      [attr.aria-busy]="isLoading()"
+      novalidate
+    >
+      <fieldset class="login-fields" [disabled]="isLoading()">
         <app-form-field
           label="Benutzername"
           inputId="login-username"
@@ -41,11 +46,17 @@
             [formField]="loginForm.password"
           />
         </app-form-field>
-      </div>
+      </fieldset>
+
+      @if (loginError(); as message) {
+        <p class="login-error" role="alert">
+          {{ message }}
+        </p>
+      }
 
       <div class="login-actions">
-        <button appButton type="submit">
-          Anmelden
+        <button appButton type="submit" [disabled]="isLoading()">
+          {{ isLoading() ? 'Anmeldung läuft …' : 'Anmelden' }}
         </button>
 
         <button appButton type="button" variant="secondary" disabled>

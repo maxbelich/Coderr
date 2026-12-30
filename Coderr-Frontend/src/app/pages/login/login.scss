@@ -47,6 +47,19 @@ form {
   display: flex;
   flex-direction: column;
   gap: styles.$spacing-20;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.login-error {
+  color: var(--coderr-error-text);
+  font-size: styles.rem(14);
+  line-height: styles.$line-height-auto;
+
+  overflow-wrap: anywhere;
 }
 
 .login-actions {
