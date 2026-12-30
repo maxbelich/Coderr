@@ -1,0 +1,49 @@
+<dialog
+  #dialog
+  class="confirmation-dialog"
+  [attr.aria-label]="title()"
+  [attr.closedby]="loading() ? 'none' : 'closerequest'"
+  (keydown.escape)="onEscape($event)"
+  (cancel)="onCancel($event)"
+>
+  <header class="dialog-header">
+    <h2>{{ title() }}</h2>
+
+    <button
+      class="close-button"
+      type="button"
+      aria-label="Dialog schließen"
+      [disabled]="loading()"
+      (click)="cancel()"
+    >
+      <span class="close-icon" aria-hidden="true">×</span>
+    </button>
+  </header>
+
+  <div class="dialog-content">
+    <ng-content></ng-content>
+  </div>
+
+  @if (loading()) {
+    <div #loadingStatus class="loading-status" tabindex="-1">
+      <app-loading-indicator label="Wird verarbeitet …" />
+    </div>
+  }
+
+  <footer class="dialog-actions" [attr.aria-busy]="loading()">
+    <button appButton [disabled]="loading()" (click)="confirm()">
+      {{ confirmLabel() }}
+    </button>
+
+    <button
+      #cancelButton
+      class="cancel-button"
+      type="button"
+      autofocus
+      [disabled]="loading()"
+      (click)="cancel()"
+    >
+      {{ cancelLabel() }}
+    </button>
+  </footer>
+</dialog>
