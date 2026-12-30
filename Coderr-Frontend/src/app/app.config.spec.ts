@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
@@ -18,6 +19,10 @@ describe('Application configuration', () => {
   afterEach(() => {
     localStorage.removeItem(storageKey);
     document.documentElement.removeAttribute('data-theme');
+  });
+
+  it('should provide the HTTP client', () => {
+    expect(TestBed.inject(HttpClient)).toBeInstanceOf(HttpClient);
   });
 
   it('should initialize the default theme on application startup', async () => {
