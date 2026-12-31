@@ -21,6 +21,7 @@ import { Input } from '../../shared/directives/input/input';
 import type { ApiError } from '../../shared/interfaces/api-error.interface';
 import type { LoginRequest } from '../../shared/interfaces/login-request.interface';
 import { AuthService } from '../../shared/services/auth.service';
+import { getSafeReturnUrl } from '../../shared/utils/return-url';
 
 @Component({
   imports: [Button, FormField, Input, RouterLink, SignalFormField],
@@ -54,7 +55,7 @@ export class Login {
       message: 'Bitte gib dein Passwort ein.',
     });
     pattern(schema.password, /\S/, {
-      message: 'Bitte gib ein gültiges Passwort ein.',
+      message: 'Bitte gib dein Passwort ein.',
     });
   });
 
@@ -90,7 +91,9 @@ export class Login {
       )
       .subscribe({
         next: () => {
-          void this.router.navigateByUrl(this.getReturnUrl(), {
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+
+          void this.router.navigateByUrl(getSafeReturnUrl(returnUrl), {
             replaceUrl: true,
           });
         },
@@ -100,30 +103,6 @@ export class Login {
 
   protected clearLoginError(): void {
     this.loginError.set(null);
-  }
-
-  private getReturnUrl(): string {
-    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-
-    if (!returnUrl) return '/';
-
-    const path = returnUrl.split(/[?#]/, 1)[0];
-
-    const allowedPaths = [
-      '/',
-      '/offers',
-      '/my-profile',
-      '/legal-notice',
-      '/privacy-policy',
-    ];
-
-    const detailRoute = /^\/(offers|business-profile|customer-profile)\/[1-9]\d*$/;
-
-    if (allowedPaths.includes(path) || detailRoute.test(path)) {
-      return returnUrl;
-    }
-
-    return '/';
   }
 
   private handleLoginError(error: ApiError | Error): void {

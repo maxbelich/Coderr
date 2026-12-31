@@ -15,6 +15,12 @@ export const routes: Routes = [
     title: 'Anmelden | Coderr',
   },
   {
+    path: 'guest-login',
+    loadComponent: () =>
+      import('./pages/guest-login/guest-login').then(m => m.GuestLogin),
+    title: 'Als Gast starten | Coderr',
+  },
+  {
     path: 'registration',
     loadComponent: () =>
       import('./pages/registration/registration').then(m => m.Registration),

@@ -1,0 +1,43 @@
+<div class="guest-login-layout">
+  <div class="guest-login-intro">
+    <img src="images/guest-login.svg" alt="" width="602" height="540" />
+
+    <p class="guest-login-slogan">
+      Erkunde beide
+      <span>Perspektiven.</span>
+    </p>
+  </div>
+
+  <section aria-labelledby="guest-login-title">
+    <h1 id="guest-login-title">Als Gast starten</h1>
+    <p>Welche Rolle möchtest du ausprobieren?</p>
+
+    <div class="guest-roles" [attr.aria-busy]="pendingRole() !== null">
+      @for (role of roles; track role.type) {
+        <button
+          class="guest-role"
+          type="button"
+          [attr.aria-disabled]="pendingRole() !== null"
+          (click)="loginAs(role.type)"
+        >
+          <span class="guest-role-header">
+            <img [src]="role.avatar" alt="" width="42" height="42" />
+            {{ role.title }}
+            <span class="guest-role-arrow" aria-hidden="true"></span>
+          </span>
+          <span role="status">
+            {{ pendingRole() === role.type ? 'Anmeldung läuft …' : role.description }}
+          </span>
+        </button>
+      }
+    </div>
+
+    @if (loginError(); as message) {
+      <p class="guest-error" role="alert">{{ message }}</p>
+    }
+
+    <a routerLink="/login" queryParamsHandling="preserve">
+      Zurück zur Anmeldung
+    </a>
+  </section>
+</div>

@@ -1,0 +1,133 @@
+@use '../../../shared-styles' as styles;
+
+:host {
+  display: block;
+  padding-block: styles.fluid(40, 82, 390, 1440);
+  padding-inline: styles.fluid(22, 96, 390, 1440);
+}
+
+.guest-login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 602px) minmax(0, 492px);
+  align-items: start;
+  gap: styles.fluid(48, 116, 1090, 1440);
+  max-width: styles.$content-max-width;
+  margin-inline: auto;
+}
+
+.guest-login-slogan {
+  margin-top: 40px;
+  font-size: styles.fluid(40, 60, 769, 1440);
+  font-weight: styles.$font-weight-bold;
+  line-height: styles.$line-height-auto;
+  overflow-wrap: anywhere;
+}
+
+.guest-login-slogan span {
+  display: block;
+  color: var(--coderr-accent);
+}
+
+section {
+  min-width: 0;
+  line-height: styles.$line-height-auto;
+}
+
+h1 {
+  font-size: styles.fluid(34, 48, 390, 1440);
+  font-weight: styles.$font-weight-bold;
+}
+
+section > p {
+  margin-top: 20px;
+  color: var(--coderr-text-muted);
+  font-size: styles.$font-size-16;
+}
+
+.guest-roles {
+  display: grid;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.guest-role {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-height: 146px;
+  padding: 18px;
+  border: none;
+  border-radius: styles.$radius-20;
+  background-color: var(--coderr-surface);
+  color: var(--coderr-text-muted);
+  font-size: styles.$font-size-18;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.guest-role[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.guest-role[aria-disabled='true']:not(:focus) {
+  opacity: 0.75;
+}
+
+section > .guest-error {
+  color: var(--coderr-error-text);
+  font-size: styles.rem(14);
+}
+
+.guest-role-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--coderr-text);
+  font-size: styles.$font-size-20;
+  font-weight: styles.$font-weight-bold;
+}
+
+.guest-role-header img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.guest-role-arrow {
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  background-color: var(--coderr-accent);
+  mask: url('/icons/arrow-right.svg') center / contain no-repeat;
+}
+
+a {
+  display: inline-block;
+  margin-top: 44px;
+  font-size: styles.$font-size-16;
+  font-weight: styles.$font-weight-bold;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .guest-role[aria-disabled='false']:hover {
+    box-shadow: inset 0 0 0 2px var(--coderr-accent);
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+@include styles.tablet {
+  .guest-login-layout {
+    grid-template-columns: minmax(0, 492px);
+    justify-content: center;
+  }
+
+  .guest-login-intro {
+    display: none;
+  }
+}

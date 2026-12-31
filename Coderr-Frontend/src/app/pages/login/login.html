@@ -59,7 +59,14 @@
           {{ isLoading() ? 'Anmeldung läuft …' : 'Anmelden' }}
         </button>
 
-        <button appButton type="button" variant="secondary" disabled>
+        <button
+          appButton
+          type="button"
+          variant="secondary"
+          routerLink="/guest-login"
+          queryParamsHandling="preserve"
+          [disabled]="isLoading()"
+        >
           Als Gast ausprobieren
         </button>
       </div>
