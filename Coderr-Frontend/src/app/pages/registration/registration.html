@@ -1,1 +1,130 @@
-<h1>Registrieren</h1>
+<div class="registration-layout">
+  <div class="registration-visual">
+    <img
+      src="images/register.svg"
+      alt=""
+      width="602"
+      height="540"
+    />
+
+    <p class="registration-slogan">
+      Dein nächstes
+      <span>Projekt wartet.</span>
+    </p>
+  </div>
+
+  <section class="registration-content" aria-labelledby="registration-title">
+    <h1 id="registration-title">Konto erstellen</h1>
+
+    <form
+      (submit)="onSubmit($event)"
+      [attr.aria-busy]="isLoading()"
+      novalidate
+    >
+      <div class="registration-fields">
+        <app-form-field
+          label="Benutzername"
+          inputId="registration-username"
+          [error]="getFieldError('username')"
+        >
+          <input
+            appInput
+            id="registration-username"
+            type="text"
+            autocomplete="username"
+            placeholder="Dein Benutzername"
+            [formField]="registrationForm.username"
+            (input)="clearFieldError('username')"
+          />
+        </app-form-field>
+
+        <app-form-field
+          label="E-Mail-Adresse"
+          inputId="registration-email"
+          [error]="getFieldError('email')"
+        >
+          <input
+            appInput
+            id="registration-email"
+            type="email"
+            autocomplete="email"
+            placeholder="name@beispiel.de"
+            [formField]="registrationForm.email"
+            (input)="clearFieldError('email')"
+          />
+        </app-form-field>
+
+        <app-form-field
+          label="Passwort"
+          inputId="registration-password"
+          [error]="getFieldError('password')"
+        >
+          <input
+            appInput
+            id="registration-password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="••••••••••"
+            [formField]="registrationForm.password"
+            (input)="clearFieldError('password')"
+          />
+        </app-form-field>
+
+        <app-form-field
+          label="Passwort wiederholen"
+          inputId="registration-repeated-password"
+          [error]="getFieldError('repeated_password')"
+        >
+          <input
+            appInput
+            id="registration-repeated-password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="••••••••••"
+            [formField]="registrationForm.repeated_password"
+            (input)="clearFieldError('repeated_password')"
+          />
+        </app-form-field>
+
+        <fieldset
+          class="role-selection"
+          (change)="registrationError.set(null)"
+        >
+          <legend>Kontotyp</legend>
+
+          <label>
+            <input
+              type="radio"
+              value="customer"
+              [formField]="registrationForm.type"
+            />
+            <span>Kunde</span>
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              value="business"
+              [formField]="registrationForm.type"
+            />
+            <span>Anbieter</span>
+          </label>
+        </fieldset>
+      </div>
+
+      @if (registrationError(); as message) {
+        <p class="registration-error" role="alert">
+          {{ message }}
+        </p>
+      }
+
+      <button appButton type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? 'Registrierung läuft …' : 'Registrieren' }}
+      </button>
+    </form>
+
+    <a routerLink="/login">
+      Schon registriert? Anmelden
+    </a>
+  </section>
+</div>
