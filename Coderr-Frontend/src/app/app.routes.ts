@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { Home } from './pages/home/home';
+import { authGuard } from './shared/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -34,12 +35,14 @@ export const routes: Routes = [
   },
   {
     path: 'offers/:id',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/offer-detail/offer-detail').then(m => m.OfferDetail),
     title: 'Angebotsdetails | Coderr',
   },
   {
     path: 'business-profile/:id',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/business-profile/business-profile').then(
         m => m.BusinessProfile
@@ -48,6 +51,7 @@ export const routes: Routes = [
   },
   {
     path: 'customer-profile/:id',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/customer-profile/customer-profile').then(
         m => m.CustomerProfile
@@ -56,6 +60,7 @@ export const routes: Routes = [
   },
   {
     path: 'my-profile',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/own-profile/own-profile').then(m => m.OwnProfile),
     title: 'Mein Profil | Coderr',

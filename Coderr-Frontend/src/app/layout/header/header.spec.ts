@@ -3,6 +3,7 @@ import { provideRouter, Router } from '@angular/router';
 import { vi } from 'vitest';
 
 import { routes } from '../../app.routes';
+import { AuthService } from '../../shared/services/auth.service';
 import { ThemeService } from '../../shared/services/theme.service';
 import { Header } from './header';
 
@@ -13,11 +14,13 @@ describe('Header', () => {
   let host: HTMLElement;
   let viewport: EventTarget;
 
+  const isAuthenticated = vi.fn(() => false);
   const themeService = {
     toggleTheme: vi.fn(),
   };
 
   beforeEach(async () => {
+    isAuthenticated.mockReset();
     themeService.toggleTheme.mockClear();
 
     viewport = new EventTarget();
@@ -35,6 +38,7 @@ describe('Header', () => {
       imports: [Header],
       providers: [
         provideRouter(routes),
+        { provide: AuthService, useValue: { isAuthenticated } },
         {
           provide: ThemeService,
           useValue: themeService,
@@ -135,6 +139,7 @@ describe('Header', () => {
   it('should keep the offers link active on an offer detail page', async () => {
     const offersLink = host.querySelector('a[href="/offers"]');
 
+    isAuthenticated.mockReturnValue(true);
     await router.navigateByUrl('/offers/42');
     await fixture.whenStable();
 
