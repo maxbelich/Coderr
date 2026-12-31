@@ -1,12 +1,14 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { NavigationEnd, provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { filter, firstValueFrom } from 'rxjs';
 
 import { routes } from './app.routes';
 import { BusinessProfile } from './pages/business-profile/business-profile';
 import { CustomerProfile } from './pages/customer-profile/customer-profile';
+import { GuestLogin } from './pages/guest-login/guest-login';
 import { Home } from './pages/home/home';
 import { LegalNotice } from './pages/legal-notice/legal-notice';
 import { Login } from './pages/login/login';
@@ -40,6 +42,36 @@ describe('App routes', () => {
     const component = await harness.navigateByUrl('/login', Login);
 
     expect(component).toBeInstanceOf(Login);
+  });
+
+  it('should show both guest roles on direct navigation', async () => {
+    await harness.navigateByUrl('/guest-login', GuestLogin);
+    const buttons = harness.routeNativeElement!.querySelectorAll('button');
+
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0].textContent).toContain('Kunde');
+    expect(buttons[1].textContent).toContain('Anbieter');
+  });
+
+  it('should keep the return target when opening and leaving guest login', async () => {
+    const returnUrl = '/offers/42?tab=details#reviews';
+    await harness.navigateByUrl('/login?returnUrl=' + encodeURIComponent(returnUrl), Login);
+
+    async function follow(selector: string, path: string) {
+      const element = harness.routeNativeElement!.querySelector<HTMLElement>(selector)!;
+      const finished = firstValueFrom(router.events.pipe(
+        filter(event => event instanceof NavigationEnd),
+      ));
+      element.click();
+      await finished;
+      harness.detectChanges();
+
+      expect(router.url.split('?')[0]).toBe(path);
+      expect(router.parseUrl(router.url).queryParams['returnUrl']).toBe(returnUrl);
+    }
+
+    await follow('button[type="button"]', '/guest-login');
+    await follow('a[href^="/login"]', '/login');
   });
 
   it('should render the registration page for /registration', async () => {
