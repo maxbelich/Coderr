@@ -9,6 +9,7 @@ import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
 import { Toast } from './shared/components/toast/toast';
 import { AuthService } from './shared/services/auth.service';
+import { CurrentUserService } from './shared/services/current-user.service';
 import { ToastService } from './shared/services/toast.service';
 
 describe('App', () => {
@@ -22,6 +23,14 @@ describe('App', () => {
       imports: [App],
       providers: [
         provideRouter(routes),
+        {
+          provide: CurrentUserService,
+          useValue: {
+            profile: signal(null),
+            loading: signal(true),
+            isBusiness: signal(false),
+          },
+        },
         { provide: AuthService, useValue: { isAuthenticated } },
       ],
     }).compileComponents();

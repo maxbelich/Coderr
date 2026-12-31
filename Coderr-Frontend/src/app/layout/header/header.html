@@ -10,24 +10,28 @@
       <div class="mobile-actions">
         <ng-container [ngTemplateOutlet]="themeButton" />
 
-        <button
-          #menuToggle
-          class="menu-toggle"
-          type="button"
-          aria-controls="main-navigation"
-          [attr.aria-expanded]="isMenuOpen()"
-          [attr.aria-label]="isMenuOpen() ? 'Menü schließen' : 'Menü öffnen'"
-          (click)="toggleMenu()"
-        >
-          <span class="menu-icon" aria-hidden="true"></span>
-        </button>
+        @if (auth.isAuthenticated()) {
+          <app-profile-menu [mobile]="true" />
+        } @else {
+          <button
+            #menuToggle
+            class="menu-toggle"
+            type="button"
+            aria-controls="main-navigation"
+            [attr.aria-expanded]="isMenuOpen()"
+            [attr.aria-label]="isMenuOpen() ? 'Menü schließen' : 'Menü öffnen'"
+            (click)="toggleMenu()"
+          >
+            <span class="menu-icon" aria-hidden="true"></span>
+          </button>
+        }
       </div>
     }
 
     <nav
       id="main-navigation"
       aria-label="Hauptnavigation"
-      [class.open]="isMenuOpen()"
+      [class.open]="!auth.isAuthenticated() && isMenuOpen()"
     >
       <a
         routerLink="/offers"
@@ -42,24 +46,33 @@
           <ng-container [ngTemplateOutlet]="themeButton" />
         }
 
-        <a
-          routerLink="/login"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-        >
-          Anmelden
-        </a>
+        @if (auth.isAuthenticated()) {
+          @if (!isMobile()) {
+            <a routerLink="/my-profile" routerLinkActive="active" ariaCurrentWhenActive="page">
+              Mein Profil
+            </a>
+            <app-profile-menu />
+          }
+        } @else {
+          <a
+            routerLink="/login"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >
+            Anmelden
+          </a>
 
-        <a
-          class="registration-link"
-          routerLink="/registration"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-        >
-          Registrieren
+          <a
+            class="registration-link"
+            routerLink="/registration"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >
+            Registrieren
 
-          <span class="arrow-icon" aria-hidden="true"></span>
-        </a>
+            <span class="arrow-icon" aria-hidden="true"></span>
+          </a>
+        }
       </div>
     </nav>
   </div>

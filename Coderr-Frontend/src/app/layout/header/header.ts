@@ -18,10 +18,12 @@ import {
 } from '@angular/router';
 import { filter } from 'rxjs';
 
+import { AuthService } from '../../shared/services/auth.service';
 import { ThemeService } from '../../shared/services/theme.service';
+import { ProfileMenu } from './profile-menu/profile-menu';
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink, RouterLinkActive],
+  imports: [NgTemplateOutlet, ProfileMenu, RouterLink, RouterLinkActive],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
@@ -40,6 +42,8 @@ export class Header {
   private readonly mobileQuery =
     this.document.defaultView?.matchMedia?.('(max-width: 800px)');
 
+  private readonly profileMenu = viewChild(ProfileMenu);
+  protected readonly auth = inject(AuthService);
   protected readonly themeService = inject(ThemeService);
   protected readonly isMobile = signal(this.mobileQuery?.matches ?? false);
   protected readonly isMenuOpen = signal(false);
@@ -86,6 +90,7 @@ export class Header {
         takeUntilDestroyed(),
       )
       .subscribe(() => {
+        this.profileMenu()?.close();
         this.isMenuOpen.set(false);
       });
   }

@@ -1,0 +1,56 @@
+<button
+  type="button"
+  class="toggle"
+  aria-label="Kontomenü öffnen"
+  aria-haspopup="dialog"
+  (click)="dialog.showModal()"
+>
+  @if (mobile()) {
+    <span class="icon menu" aria-hidden="true"></span>
+  } @else {
+    <ng-container [ngTemplateOutlet]="avatar" />
+    <span class="icon chevron" aria-hidden="true"></span>
+  }
+</button>
+
+<dialog #dialog aria-label="Kontomenü" closedby="any">
+  <div class="identity">
+    <ng-container [ngTemplateOutlet]="avatar" />
+    <div aria-live="polite">
+      @if (user.loading()) {
+        <app-loading-indicator label="Profil wird geladen …" />
+      } @else if (user.error()) {
+        Profil konnte nicht geladen werden.
+        <button type="button" class="retry" (click)="user.reload()">Erneut versuchen</button>
+      } @else {
+        <strong>{{ name() }}</strong>
+        @if (user.role()) {
+          <span>{{ user.isBusiness() ? 'Anbieter' : 'Kunde' }}</span>
+        }
+      }
+    </div>
+    <button type="button" class="close" aria-label="Kontomenü schließen" (click)="close()">
+      <span class="icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <a routerLink="/my-profile">Mein Profil</a>
+  @if (mobile()) {
+    <a routerLink="/offers">Angebote entdecken</a>
+  }
+  <button type="button" disabled>Meine Aufträge</button>
+  @if (user.isBusiness()) {
+    <button type="button" disabled>Angebot erstellen</button>
+  }
+  <button type="button" class="logout" disabled>Abmelden</button>
+</dialog>
+
+<ng-template #avatar>
+  <span class="avatar" aria-hidden="true">
+    @if (image(); as url) {
+      <img [src]="url" alt="" (error)="hideImage(url)" />
+    } @else {
+      {{ name().slice(0, 1).toUpperCase() || '…' }}
+    }
+  </span>
+</ng-template>

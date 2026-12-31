@@ -1,9 +1,11 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { vi } from 'vitest';
 
 import { routes } from '../../app.routes';
 import { AuthService } from '../../shared/services/auth.service';
+import { CurrentUserService } from '../../shared/services/current-user.service';
 import { ThemeService } from '../../shared/services/theme.service';
 import { Header } from './header';
 
@@ -14,13 +16,25 @@ describe('Header', () => {
   let host: HTMLElement;
   let viewport: EventTarget;
 
-  const isAuthenticated = vi.fn(() => false);
+  const isAuthenticated = signal(false);
+  const user = {
+    profile: signal({ first_name: 'Kim', last_name: 'Test', username: 'kim', file: null }),
+    role: signal('customer'),
+    isBusiness: () => user.role() === 'business',
+    loading: signal(false),
+    error: signal(false),
+    reload: vi.fn(),
+  };
   const themeService = {
     toggleTheme: vi.fn(),
   };
 
   beforeEach(async () => {
-    isAuthenticated.mockReset();
+    isAuthenticated.set(false);
+    user.role.set('customer');
+    user.loading.set(false);
+    user.error.set(false);
+    user.reload.mockClear();
     themeService.toggleTheme.mockClear();
 
     viewport = new EventTarget();
@@ -38,6 +52,7 @@ describe('Header', () => {
       imports: [Header],
       providers: [
         provideRouter(routes),
+        { provide: CurrentUserService, useValue: user },
         { provide: AuthService, useValue: { isAuthenticated } },
         {
           provide: ThemeService,
@@ -139,11 +154,57 @@ describe('Header', () => {
   it('should keep the offers link active on an offer detail page', async () => {
     const offersLink = host.querySelector('a[href="/offers"]');
 
-    isAuthenticated.mockReturnValue(true);
+    isAuthenticated.set(true);
     await router.navigateByUrl('/offers/42');
     await fixture.whenStable();
 
     expect(offersLink?.classList.contains('active')).toBe(true);
+  });
+
+  it('should replace visitor links and show actions for the current role', async () => {
+    isAuthenticated.set(true);
+    await fixture.whenStable();
+
+    expect(host.querySelector('a[href="/login"], a[href="/registration"]')).toBeNull();
+    const dialog = host.querySelector('dialog')!;
+    expect(dialog.textContent).toContain('Kim Test');
+    expect(dialog.textContent).toContain('Kunde');
+    expect(dialog.textContent).not.toContain('Angebot erstellen');
+
+    user.role.set('business');
+    await fixture.whenStable();
+    expect(dialog.textContent).toContain('Angebot erstellen');
+
+    isAuthenticated.set(false);
+    await fixture.whenStable();
+    expect(host.querySelector('dialog')).toBeNull();
+    expect(host.textContent).not.toContain('Kim Test');
+  });
+
+  it('should keep the account menu available while loading and allow retry', async () => {
+    isAuthenticated.set(true);
+    user.loading.set(true);
+    await fixture.whenStable();
+
+    const dialog = host.querySelector('dialog')!;
+    expect(dialog.textContent).toContain('Profil wird geladen');
+    expect(host.querySelector('a[href="/login"]')).toBeNull();
+
+    user.loading.set(false);
+    user.error.set(true);
+    await fixture.whenStable();
+    dialog.querySelector<HTMLButtonElement>('.retry')!.click();
+    expect(user.reload).toHaveBeenCalledOnce();
+  });
+
+  it('should expose offers and profile in one mobile account menu', async () => {
+    isAuthenticated.set(true);
+    await changeViewport(true);
+
+    expect(host.querySelectorAll('app-profile-menu')).toHaveLength(1);
+    expect(host.querySelector('dialog a[href="/offers"]')).not.toBeNull();
+    expect(host.querySelector('dialog a[href="/my-profile"]')).not.toBeNull();
+    expect(host.querySelector('.menu-toggle')).toBeNull();
   });
 
   it('should hide the menu toggle on desktop', () => {
