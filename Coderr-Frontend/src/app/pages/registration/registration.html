@@ -16,7 +16,11 @@
   <section class="registration-content" aria-labelledby="registration-title">
     <h1 id="registration-title">Konto erstellen</h1>
 
-    <form (submit)="onSubmit($event)" novalidate>
+    <form
+      (submit)="onSubmit($event)"
+      [attr.aria-busy]="isLoading()"
+      novalidate
+    >
       <div class="registration-fields">
         <app-form-field
           label="Benutzername"
@@ -30,6 +34,7 @@
             autocomplete="username"
             placeholder="Dein Benutzername"
             [formField]="registrationForm.username"
+            (input)="clearFieldError('username')"
           />
         </app-form-field>
 
@@ -45,6 +50,7 @@
             autocomplete="email"
             placeholder="name@beispiel.de"
             [formField]="registrationForm.email"
+            (input)="clearFieldError('email')"
           />
         </app-form-field>
 
@@ -60,6 +66,7 @@
             autocomplete="new-password"
             placeholder="••••••••••"
             [formField]="registrationForm.password"
+            (input)="clearFieldError('password')"
           />
         </app-form-field>
 
@@ -75,10 +82,14 @@
             autocomplete="new-password"
             placeholder="••••••••••"
             [formField]="registrationForm.repeated_password"
+            (input)="clearFieldError('repeated_password')"
           />
         </app-form-field>
 
-        <fieldset class="role-selection">
+        <fieldset
+          class="role-selection"
+          (change)="registrationError.set(null)"
+        >
           <legend>Kontotyp</legend>
 
           <label>
@@ -101,8 +112,14 @@
         </fieldset>
       </div>
 
-      <button appButton type="submit">
-        Registrieren
+      @if (registrationError(); as message) {
+        <p class="registration-error" role="alert">
+          {{ message }}
+        </p>
+      }
+
+      <button appButton type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? 'Registrierung läuft …' : 'Registrieren' }}
       </button>
     </form>
 

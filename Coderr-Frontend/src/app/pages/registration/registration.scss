@@ -68,6 +68,14 @@ form {
   gap: styles.$spacing-20;
 }
 
+.registration-error {
+  color: var(--coderr-error-text);
+  font-size: styles.rem(14);
+  line-height: styles.$line-height-auto;
+
+  overflow-wrap: anywhere;
+}
+
 .role-selection {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -139,6 +147,11 @@ form {
     outline: styles.$focus-ring-width solid var(--coderr-focus-ring);
     outline-offset: styles.$focus-ring-offset;
   }
+
+  input:disabled + span {
+    color: var(--coderr-on-disabled);
+    cursor: not-allowed;
+  }
 }
 
 a {
@@ -154,7 +167,7 @@ a {
     text-decoration: underline;
   }
 
-  .role-selection label:hover span {
+  .role-selection label:hover input:enabled + span {
     color: var(--coderr-accent);
   }
 }
