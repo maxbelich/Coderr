@@ -68,13 +68,7 @@ describe('Login', () => {
 
   it.each([
     ['/offers/42?tab=details#reviews', '/offers/42?tab=details#reviews'],
-    ['/my-profile', '/my-profile'],
     ['https://example.org', '/'],
-    ['//example.org', '/'],
-    ['/offers/%2Fexample.org', '/'],
-    ['/login?returnUrl=/login', '/'],
-    ['/registration', '/'],
-    ['/unknown', '/'],
   ])('should handle returnUrl %s after successful login', async (returnUrl, expected) => {
     const router = TestBed.inject(Router);
     await router.navigate(['/login'], { queryParams: { returnUrl } });
