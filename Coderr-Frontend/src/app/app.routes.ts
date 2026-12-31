@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 import { Home } from './pages/home/home';
 import { authGuard } from './shared/guards/auth.guard';
+import { guestGuard } from './shared/guards/guest.guard';
 
 export const routes: Routes = [
   {
@@ -11,18 +12,21 @@ export const routes: Routes = [
   },
   {
     path: 'login',
+    canActivate: [guestGuard],
     loadComponent: () =>
       import('./pages/login/login').then(m => m.Login),
     title: 'Anmelden | Coderr',
   },
   {
     path: 'guest-login',
+    canActivate: [guestGuard],
     loadComponent: () =>
       import('./pages/guest-login/guest-login').then(m => m.GuestLogin),
     title: 'Als Gast starten | Coderr',
   },
   {
     path: 'registration',
+    canActivate: [guestGuard],
     loadComponent: () =>
       import('./pages/registration/registration').then(m => m.Registration),
     title: 'Registrieren | Coderr',

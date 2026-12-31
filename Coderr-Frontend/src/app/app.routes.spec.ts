@@ -62,6 +62,34 @@ describe('App routes', () => {
     expect(buttons[1].textContent).toContain('Anbieter');
   });
 
+  it.each(['/login', '/registration', '/guest-login'])(
+    'should redirect authenticated users from %s to the home page',
+    async path => {
+      isAuthenticated.set(true);
+
+      await harness.navigateByUrl(path, Home);
+
+      expect(router.url).toBe('/');
+    },
+  );
+
+  it('should send authenticated users directly to a safe return target', async () => {
+    isAuthenticated.set(true);
+    const target = '/offers/42?tab=details#reviews';
+
+    await harness.navigateByUrl('/login?returnUrl=' + encodeURIComponent(target), OfferDetail);
+
+    expect(router.url).toBe(target);
+  });
+
+  it('should avoid a redirect loop when the return target is another guest page', async () => {
+    isAuthenticated.set(true);
+
+    await harness.navigateByUrl('/guest-login?returnUrl=%2Flogin', Home);
+
+    expect(router.url).toBe('/');
+  });
+
   it('should keep the return target when opening and leaving guest login', async () => {
     const returnUrl = '/offers/42?tab=details#reviews';
     await harness.navigateByUrl('/login?returnUrl=' + encodeURIComponent(returnUrl), Login);
