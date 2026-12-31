@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -18,14 +19,22 @@ import { OfferList } from './pages/offer-list/offer-list';
 import { OwnProfile } from './pages/own-profile/own-profile';
 import { PrivacyPolicy } from './pages/privacy-policy/privacy-policy';
 import { Registration } from './pages/registration/registration';
+import { AuthService } from './shared/services/auth.service';
 
 describe('App routes', () => {
   let harness: RouterTestingHarness;
   let router: Router;
+  const isAuthenticated = signal(false);
 
   beforeEach(async () => {
+    isAuthenticated.set(false);
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { isAuthenticated } },
+      ],
     });
 
     router = TestBed.inject(Router);
@@ -51,6 +60,34 @@ describe('App routes', () => {
     expect(buttons).toHaveLength(2);
     expect(buttons[0].textContent).toContain('Kunde');
     expect(buttons[1].textContent).toContain('Anbieter');
+  });
+
+  it.each(['/login', '/registration', '/guest-login'])(
+    'should redirect authenticated users from %s to the home page',
+    async path => {
+      isAuthenticated.set(true);
+
+      await harness.navigateByUrl(path, Home);
+
+      expect(router.url).toBe('/');
+    },
+  );
+
+  it('should send authenticated users directly to a safe return target', async () => {
+    isAuthenticated.set(true);
+    const target = '/offers/42?tab=details#reviews';
+
+    await harness.navigateByUrl('/login?returnUrl=' + encodeURIComponent(target), OfferDetail);
+
+    expect(router.url).toBe(target);
+  });
+
+  it('should avoid a redirect loop when the return target is another guest page', async () => {
+    isAuthenticated.set(true);
+
+    await harness.navigateByUrl('/guest-login?returnUrl=%2Flogin', Home);
+
+    expect(router.url).toBe('/');
   });
 
   it('should keep the return target when opening and leaving guest login', async () => {
@@ -89,7 +126,19 @@ describe('App routes', () => {
     expect(component).toBeInstanceOf(OfferList);
   });
 
+  it.each([
+    '/offers/42?tab=details#reviews',
+    '/business-profile/42',
+    '/customer-profile/42',
+    '/my-profile',
+  ])('should redirect anonymous visitors from %s to login with the full target', async target => {
+    await harness.navigateByUrl(target, Login);
+
+    expect(router.parseUrl(router.url).queryParams['returnUrl']).toBe(target);
+  });
+
   it('should render the offer detail page for /offers/:id', async () => {
+    isAuthenticated.set(true);
     const component = await harness.navigateByUrl(
       '/offers/42',
       OfferDetail
@@ -99,6 +148,7 @@ describe('App routes', () => {
   });
 
   it('should render the business profile for /business-profile/:id', async () => {
+    isAuthenticated.set(true);
     const component = await harness.navigateByUrl(
       '/business-profile/42',
       BusinessProfile
@@ -108,6 +158,7 @@ describe('App routes', () => {
   });
 
   it('should render the customer profile for /customer-profile/:id', async () => {
+    isAuthenticated.set(true);
     const component = await harness.navigateByUrl(
       '/customer-profile/42',
       CustomerProfile
@@ -117,6 +168,7 @@ describe('App routes', () => {
   });
 
   it('should render the own profile for /my-profile', async () => {
+    isAuthenticated.set(true);
     const component = await harness.navigateByUrl(
       '/my-profile',
       OwnProfile

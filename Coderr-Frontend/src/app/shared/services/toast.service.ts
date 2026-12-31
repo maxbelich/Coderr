@@ -25,6 +25,10 @@ export class ToastService {
     this.addToast('error', message);
   }
 
+  clear(): void {
+    this.queue.set([]);
+  }
+
   dismiss(id: number): void {
     this.queue.update(toasts => toasts.filter(toast => toast.id !== id));
   }

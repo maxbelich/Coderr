@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter, Router, RouterOutlet } from '@angular/router';
@@ -7,16 +8,34 @@ import { routes } from './app.routes';
 import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
 import { Toast } from './shared/components/toast/toast';
+import { AuthService } from './shared/services/auth.service';
+import { CurrentUserService } from './shared/services/current-user.service';
 import { ToastService } from './shared/services/toast.service';
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
   let component: App;
+  const isAuthenticated = signal(false);
 
   beforeEach(async () => {
+    isAuthenticated.set(false);
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [
+        provideRouter(routes),
+        {
+          provide: CurrentUserService,
+          useValue: {
+            profile: signal(null),
+            loading: signal(true),
+            isBusiness: signal(false),
+          },
+        },
+        {
+          provide: AuthService,
+          useValue: { isAuthenticated, logout: () => isAuthenticated.set(false) },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(App);
@@ -62,6 +81,69 @@ describe('App', () => {
       'app-footer',
       'app-toast',
     ]);
+  });
+
+  it('should return home on explicit logout without redirecting to login', async () => {
+    const router = TestBed.inject(Router);
+    const toasts = TestBed.inject(ToastService);
+    const host = fixture.nativeElement as HTMLElement;
+    isAuthenticated.set(true);
+    await router.navigateByUrl('/my-profile');
+    await fixture.whenStable();
+    expect(router.url).toBe('/my-profile');
+    toasts.success('Profil gespeichert');
+    toasts.error('Profilfehler');
+
+    host.querySelector<HTMLButtonElement>('.logout')!.click();
+    await fixture.whenStable();
+
+    expect(isAuthenticated()).toBe(false);
+    expect(toasts.currentToast()).toBeNull();
+    expect(router.url).toBe('/');
+    expect(router.lastSuccessfulNavigation()?.extras.replaceUrl).toBe(true);
+    expect(host.querySelector('app-profile-menu')).toBeNull();
+    expect(host.querySelector('a[href="/login"]')).not.toBeNull();
+    expect(document.activeElement).toBe(host.querySelector('.header-brand'));
+  });
+
+  it('should leave a protected page when the session expires and preserve the target', async () => {
+    const router = TestBed.inject(Router);
+    const target = '/offers/42?tab=details#reviews';
+    isAuthenticated.set(true);
+    await router.navigateByUrl(target);
+    expect(router.url).toBe(target);
+
+    isAuthenticated.set(false);
+    await fixture.whenStable();
+
+    expect(router.url).toBe(router.serializeUrl(
+      router.createUrlTree(['/login'], { queryParams: { returnUrl: target } }),
+    ));
+    expect(router.lastSuccessfulNavigation()?.extras.replaceUrl).toBe(true);
+  });
+
+  it('should stay on a public page when the session expires', async () => {
+    const router = TestBed.inject(Router);
+    isAuthenticated.set(true);
+    await router.navigateByUrl('/offers');
+
+    isAuthenticated.set(false);
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/offers');
+  });
+
+  it('should let an ongoing navigation to a public page finish after session loss', async () => {
+    const router = TestBed.inject(Router);
+    isAuthenticated.set(true);
+    await router.navigateByUrl('/my-profile');
+
+    const navigation = router.navigateByUrl('/');
+    isAuthenticated.set(false);
+    expect(await navigation).toBe(true);
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/');
   });
 
   it('should keep the global toast and its message across route changes', async () => {

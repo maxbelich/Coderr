@@ -1,0 +1,207 @@
+@use '../../../../shared-styles' as styles;
+
+:host {
+  display: flex;
+}
+
+button,
+a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--coderr-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.toggle {
+  gap: 14px;
+}
+
+.icon,
+dialog > a::after,
+dialog > button::after {
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url('/icons/arrow-right.svg') center / contain no-repeat;
+}
+
+.menu {
+  mask-image: url('/icons/menu.svg');
+}
+
+.chevron {
+  mask-image: url('/icons/chevron-down.svg');
+}
+
+.close .icon {
+  mask-image: url('/icons/close.svg');
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  grid-template: 100% / 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--coderr-accent);
+  color: var(--coderr-on-accent);
+  font-weight: bold;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+dialog {
+  position: fixed;
+  inset: styles.$header-height max(#{styles.fluid(22, 96, 390, 1440)}, (100vw - #{styles.$content-max-width}) / 2) auto
+    auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(348px, 100% - 44px);
+  max-height: calc(100dvh - #{styles.$header-height} - 16px);
+  padding: 22px 28px 10px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--coderr-surface);
+  color: var(--coderr-text);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    inset 0 0 0 1px rgb(255 255 255 / 16%),
+    inset 0 -1px 3px rgb(9 9 27 / 9%),
+    var(--coderr-shadow-overlay);
+  font-size: 18px;
+
+  @supports (backdrop-filter: blur(1px)) {
+    background:
+      linear-gradient(130deg, rgb(255 255 255 / 13%), transparent 36%, rgb(255 255 255 / 4%)),
+      color-mix(in srgb, var(--coderr-surface) 78%, transparent);
+    backdrop-filter: blur(22px) saturate(155%);
+  }
+
+  &::backdrop {
+    background: rgba(styles.$color-cool-gray-950, 0.46);
+  }
+
+  > a,
+  > button {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 64px;
+    border-top: 1px solid var(--coderr-border);
+
+    &::after {
+      content: '';
+    }
+  }
+
+  button:disabled {
+    color: var(--coderr-text-muted);
+    cursor: not-allowed;
+  }
+
+  button.logout:enabled {
+    color: var(--coderr-accent);
+  }
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 24px;
+  overflow-wrap: anywhere;
+
+  .avatar {
+    width: 54px;
+  }
+
+  strong {
+    display: block;
+  }
+
+  strong + span {
+    font-size: 16px;
+    color: var(--coderr-text-muted);
+  }
+}
+
+.close {
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+.retry {
+  color: var(--coderr-accent);
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  a:hover,
+  button:enabled:hover {
+    color: var(--coderr-accent);
+  }
+}
+
+@media (max-width: 800px) {
+  dialog {
+    right: 22px;
+    padding-inline: clamp(14px, 7vw, 28px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    --duration: 350ms;
+    --slide: var(--duration) cubic-bezier(0.35, 0, 0.2, 1);
+
+    translate: 0 -100%;
+    clip-path: inset(100% -48px 0);
+    transition:
+      translate var(--slide),
+      clip-path var(--slide),
+      display var(--duration) allow-discrete,
+      overlay var(--duration) allow-discrete;
+
+    &::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--duration) ease-in-out,
+        display var(--duration) allow-discrete,
+        overlay var(--duration) allow-discrete;
+    }
+
+    &[open] {
+      translate: 0 0;
+      clip-path: inset(0 -48px -48px);
+    }
+
+    &[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      &[open] {
+        translate: 0 -100%;
+        clip-path: inset(100% -48px 0);
+      }
+
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
