@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { LoadingIndicator } from '../../../shared/components/loading-indicator/loading-indicator';
@@ -14,6 +14,8 @@ import { getMediaUrl } from '../../../shared/utils/url';
 })
 export class ProfileMenu {
   readonly mobile = input(false);
+  readonly logoutRequested = output<void>();
+
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly failedImage = signal<string | null>(null);
   protected readonly user = inject(CurrentUserService);

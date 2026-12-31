@@ -20,6 +20,7 @@ import { filter } from 'rxjs';
 
 import { AuthService } from '../../shared/services/auth.service';
 import { ThemeService } from '../../shared/services/theme.service';
+import { ToastService } from '../../shared/services/toast.service';
 import { ProfileMenu } from './profile-menu/profile-menu';
 
 @Component({
@@ -42,6 +43,8 @@ export class Header {
   private readonly mobileQuery =
     this.document.defaultView?.matchMedia?.('(max-width: 800px)');
 
+  private readonly toasts = inject(ToastService);
+  private readonly brand = viewChild.required<ElementRef<HTMLAnchorElement>>('brand');
   private readonly profileMenu = viewChild(ProfileMenu);
   protected readonly auth = inject(AuthService);
   protected readonly themeService = inject(ThemeService);
@@ -51,6 +54,14 @@ export class Header {
   constructor() {
     this.observeViewport();
     this.observeNavigation();
+  }
+
+  protected logout(): void {
+    this.profileMenu()?.close();
+    this.auth.logout();
+    this.toasts.clear();
+    void this.router.navigateByUrl('/', { replaceUrl: true });
+    this.brand().nativeElement.focus();
   }
 
   protected toggleMenu(): void {

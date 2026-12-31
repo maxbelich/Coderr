@@ -1,6 +1,7 @@
 <header>
   <div class="header-content" [class.mobile]="isMobile()">
     <a
+      #brand
       class="header-brand"
       routerLink="/"
       aria-label="Coderr – Startseite"
@@ -11,7 +12,7 @@
         <ng-container [ngTemplateOutlet]="themeButton" />
 
         @if (auth.isAuthenticated()) {
-          <app-profile-menu [mobile]="true" />
+          <app-profile-menu [mobile]="true" (logoutRequested)="logout()" />
         } @else {
           <button
             #menuToggle
@@ -51,7 +52,7 @@
             <a routerLink="/my-profile" routerLinkActive="active" ariaCurrentWhenActive="page">
               Mein Profil
             </a>
-            <app-profile-menu />
+            <app-profile-menu (logoutRequested)="logout()" />
           }
         } @else {
           <a

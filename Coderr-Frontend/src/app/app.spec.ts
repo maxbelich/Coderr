@@ -31,7 +31,10 @@ describe('App', () => {
             isBusiness: signal(false),
           },
         },
-        { provide: AuthService, useValue: { isAuthenticated } },
+        {
+          provide: AuthService,
+          useValue: { isAuthenticated, logout: () => isAuthenticated.set(false) },
+        },
       ],
     }).compileComponents();
 
@@ -78,6 +81,29 @@ describe('App', () => {
       'app-footer',
       'app-toast',
     ]);
+  });
+
+  it('should return home on explicit logout without redirecting to login', async () => {
+    const router = TestBed.inject(Router);
+    const toasts = TestBed.inject(ToastService);
+    const host = fixture.nativeElement as HTMLElement;
+    isAuthenticated.set(true);
+    await router.navigateByUrl('/my-profile');
+    await fixture.whenStable();
+    expect(router.url).toBe('/my-profile');
+    toasts.success('Profil gespeichert');
+    toasts.error('Profilfehler');
+
+    host.querySelector<HTMLButtonElement>('.logout')!.click();
+    await fixture.whenStable();
+
+    expect(isAuthenticated()).toBe(false);
+    expect(toasts.currentToast()).toBeNull();
+    expect(router.url).toBe('/');
+    expect(router.lastSuccessfulNavigation()?.extras.replaceUrl).toBe(true);
+    expect(host.querySelector('app-profile-menu')).toBeNull();
+    expect(host.querySelector('a[href="/login"]')).not.toBeNull();
+    expect(document.activeElement).toBe(host.querySelector('.header-brand'));
   });
 
   it('should leave a protected page when the session expires and preserve the target', async () => {

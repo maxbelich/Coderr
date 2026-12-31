@@ -42,7 +42,7 @@
   @if (user.isBusiness()) {
     <button type="button" disabled>Angebot erstellen</button>
   }
-  <button type="button" class="logout" disabled>Abmelden</button>
+  <button type="button" class="logout" (click)="logoutRequested.emit()">Abmelden</button>
 </dialog>
 
 <ng-template #avatar>
